@@ -1022,3 +1022,103 @@ The report should say `All heap blocks were freed -- no leaks are possible`.
 Write the two functions and send them over, and I'll review them.
 
 ----------------------------------------------------------------------------------------------
+
+
+# `parse_args`
+
+**File:** `src/parsing/parse_args.c`, with exactly 5 functions (the Norm maximum): 4 `static` helpers and `parse_args`.
+**Include:** `#include "../../include/push_swap.h"`, and `push_swap.h` must include `libft.h` (for `ft_split` and `ft_strncmp`).
+
+Write the helpers first, from the simplest up, and test each one before the next.
+
+## 1. `static int is_flag(const char *s)`
+**Goal:** say whether an argument is a flag.
+- Return 1 if the first **two** characters are `-` and `-`, otherwise 0.
+- Check `s[0]` first and `s[1]` only if `s[0]` matched, so you never read past the end of a short string.
+- `-5` is a number, not a flag. That is why you test two dashes.
+- `--5` counts as a flag here, so it ends up as an unknown flag, which is an error. That is the right result, because `--5` is not a valid number anyway.
+
+## 2. `static int apply_flag(const char *s, t_ps *ps)`
+**Goal:** act on a flag, or reject it.
+- `--simple`, `--medium`, `--complex`, `--adaptive`: set `ps->strategy` to `SIMPLE`, `MEDIUM`, `COMPLEX`, `ADAPTIVE`.
+- `--bench`: set `ps->bench = 1`.
+- Anything else: return 0.
+- Return 1 when a flag matched.
+- Compare with `ft_strncmp(s, "--simple", 9)`, using the **length plus one**. That includes the `'\0'` in the comparison, so `--simpleX` doesn't match.
+- Count: five comparisons and five assignments is long for 25 lines. Compare the strategy flags in a short chain of `if` statements that each `return (1)`.
+- **Norm trap:** a function can have only 4 parameters and 5 variables, which is fine here, but five `if` blocks of two lines each plus a final `return (0)` is already 11 lines, so you have room.
+- Because each call overwrites `ps->strategy`, the **last strategy flag wins**. That's your documented policy.
+
+## 3. `static int add_token(const char *tok, t_ps *ps)`
+**Goal:** turn one text token into one node on stack a.
+1. Declare an `int` for the parsed number and a `t_node *`.
+2. `parse_number(tok, &value)`. If it returns 0, return 0.
+3. `stack_new_node(value)`. If it returns NULL (malloc failed), return 0.
+4. `stack_add_bottom(&ps->a, node)`, then return 1.
+- **Always append at the bottom.** The first argument must be the top of the stack, and appending at the bottom keeps the original order. `stack_add_top` would reverse it.
+- Don't free the node here. Once it is in the stack, `error_exit` frees it with the rest.
+
+## 4. `static int add_arg(char *arg, t_ps *ps)`
+**Goal:** handle one command-line argument, which may contain several numbers (`"1 2 3"`).
+1. `ft_split(arg, ' ')` into a `char **`.
+2. Return 0 if the result is NULL (malloc failure), **or** if `tokens[0]` is NULL. That second case is an empty string or only spaces, which you decided is an error.
+3. Walk the tokens with a `while` loop and call `add_token` for each. If one returns 0, stop.
+4. **Free the tokens on every path** with `free_tokens`, whether it succeeded or failed.
+5. Return 1 on success, 0 on failure.
+
+The usual leak is returning early before the free. A simple pattern is to store the result in a variable, always run `free_tokens`, and then return the variable.
+
+## 5. `int parse_args(int argc, char **argv, t_ps *ps)`
+**Goal:** go through all the arguments.
+1. Return 0 if `ps` or `argv` is NULL.
+2. Start an index at 1 (`argv[0]` is the program name).
+3. While the index is below `argc`:
+   - if `is_flag(argv[i])`: return 0 when `apply_flag` returns 0
+   - otherwise: return 0 when `add_arg` returns 0
+4. Return 1 at the end.
+
+**What it does not do:**
+- It doesn't set default values. `ps_init` already did that, so call `ps_init` **before** `parse_args` in `main`.
+- It doesn't free the stack on failure. `error_exit` does that.
+- It doesn't check duplicates or empty stacks. `validate_input` does that.
+- It doesn't print anything.
+
+## Decisions to write in the README
+- the last strategy flag wins
+- flags are accepted anywhere among the numbers
+- an empty argument is an error
+- `+5` is accepted as a number
+
+## Norm reminders
+- `static` helpers go above `parse_args`, and `push_swap.h` doesn't need their prototypes.
+- No `for`, no ternary, tabs for indentation, spaces around operators.
+- Run `norminette src/parsing/parse_args.c`.
+
+## Test (throwaway file, not committed)
+Write a `main` that calls `ps_init`, then `parse_args`, then prints the result, the strategy, `bench`, and the stack from top to bottom.
+
+| Command | Expected |
+|---|---|
+| `3 1 2` | returns 1, stack `3 1 2` (3 on top) |
+| `"3 1 2"` | same |
+| `"1 2" 3 "4 5"` | stack `1 2 3 4 5` |
+| `--bench` | returns 1, `bench` is 1, empty stack |
+| `--simple --medium 3 2 1` | strategy `MEDIUM` |
+| `--unknown 1 2` | returns 0 |
+| `--5 1 2` | returns 0 |
+| `1 "" 2` | returns 0 |
+| `1 "   " 2` | returns 0 |
+| `1 abc 2` | returns 0 |
+| `-5 3` | returns 1, stack `-5 3` |
+
+After every failing case, call `stack_clear` on a and run valgrind (WSL or a campus machine). There should be no leaks.
+
+Build line for your test file:
+```
+cc -Wall -Wextra -Werror -I include -I libft test.c src/parsing/*.c src/stack/*.c libft/libft.a
+```
+
+Write the helpers one at a time and send each over, or send the whole file at the end. Both work for me.
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+

@@ -76,7 +76,10 @@ int     parse_args(int argc, char **argv, t_ps *ps);
 int     parse_number(const char *str, int *result);
 int     validate_duplicates(t_stack *a);
 int     validate_input(t_stack *a);
+
+/* utils */
 void    print_error(void);
+void	error_cleanup(t_ps *ps);
 
 /* Stack */
 void    stack_init(t_stack *stack);
