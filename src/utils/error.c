@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bzero.c                                         :+:      :+:    :+:   */
+/*   error.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 10:51:58 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/10/19 09:46:07 by sel-kelk         ###   ########.fr       */
+/*   Created: 2026/11/29 10:46:42 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 10:46:42 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "../../include/push_swap.h"
 
-void	ft_bzero(void *s, size_t n)
+void	print_error(void)
 {
-	ft_memset(s, '\0', n);
+	write(2, "Error\n", 6);
 }

@@ -1,19 +1,22 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 10:10:58 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/27 10:17:18 by sel-kelk         ###   ########.fr       */
+/*   Created: 2026/11/27 10:05:04 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/27 10:14:17 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#include "../include/push_swap.h"
 
-# include <unistd.h>
-# include <stdlib.h>
+int	main(int argc, char **argv)
+{
+	int	*a;
+	int	*b;
 
-#endif
+	if (argc == 1)
+		return (0);
+}
