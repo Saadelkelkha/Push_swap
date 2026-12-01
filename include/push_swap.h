@@ -79,7 +79,7 @@ int     validate_input(t_stack *a);
 
 /* utils */
 void    print_error(void);
-void	error_cleanup(t_ps *ps);
+void	error_cleanup(t_ps *ps);                              /* NEW */
 
 /* Stack */
 void    stack_init(t_stack *stack);
