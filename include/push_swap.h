@@ -16,6 +16,9 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h> /* INT_MAX W INT_MIN */
+#include "../src/Printf/ft_printf.h"
+#include "../include/push_swap.h"
+#include "../src/Libft/libft.h"
 
 /* Node */
 typedef struct s_node

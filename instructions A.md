@@ -1122,3 +1122,70 @@ Write the helpers one at a time and send each over, or send the whole file at th
 
 -----------------------------------------------------------------------------------------------------------------------------------------
 
+###### Bonus
+
+# Bonus: the checker
+
+## Files
+
+The common instructions say bonus code goes in `_bonus` files, so I'd rename the files from the architecture document:
+
+| File | Contents |
+|---|---|
+| `bonus/checker_bonus.h` | includes `../include/push_swap.h`, plus the prototypes below |
+| `bonus/checker_read_bonus.c` | read stdin into a list of lines, free the list |
+| `bonus/checker_exec_bonus.c` | validate a line, run it |
+| `bonus/checker_bonus.c` | `main` and the OK/KO decision |
+
+Keep the mandatory header untouched. The `bonus` rule in the Makefile will build `checker` from your shared sources (parsing, stack, operations, `error.c`) plus these files. It leaves out `main.c` and Person B's algorithms.
+
+## Prototypes for `checker_bonus.h`
+
+```c
+int		read_instructions(t_list **lines);
+void	free_lines(t_list *lines);
+int		is_valid_instruction(const char *line);
+int		exec_instruction(t_ps *ps, const char *line);
+int		checker_is_sorted(t_stack *a);
+```
+
+`t_list` comes from your libft bonus functions. If your libft doesn't have them, define a small `t_line` struct (`char *text; struct s_line *next;`) in the header instead.
+
+## Order to write
+
+1. `checker_bonus.h` and the line reader (below)
+2. `is_valid_instruction` and `exec_instruction`
+3. `checker_is_sorted` and `main`
+4. the Makefile `bonus` rule
+
+## Step 1: `read_instructions`
+
+**`int read_instructions(t_list **lines)`** returns 1 on success and 0 on failure.
+
+- Loop: call `get_next_line(0)` (fd 0 is stdin) until it returns NULL.
+- **Keep the `\n` in each stored line.** Then a valid line is exactly `"sa\n"`, `"rra\n"` and so on, and an unterminated last line, an empty line (`"\n"`) or a Windows `"sa\r\n"` all fail the exact match automatically. That is what the subject asks for, since each instruction must be followed by `\n`.
+- For each line: create a node (`ft_lstnew(line)`) and append it (`ft_lstadd_back`). If the allocation fails, free that line, free the whole list, and return 0.
+- Empty stdin gives an empty list and returns 1, because the subject's `OK` case with no instructions must work.
+- Only read and store here. Don't validate or execute, because an invalid last line must produce `Error`, not a misleading `OK` or `KO`.
+
+**`void free_lines(t_list *lines)`**: free every string and every node. Save `next` before each free, as in `stack_clear`. You can use `ft_lstclear(&lines, free)` if your libft has it.
+
+## Checks before you start
+
+- Is `get_next_line` part of your libft? The subject allows only `read`, `write`, `malloc`, `free`, `exit` and your own printf, so a GNL you wrote yourself is fine. If it's a separate project, copy it into `bonus/` or your libft, and make sure the Makefile builds it.
+- Does GNL return the line with its `\n`? The standard one does.
+
+## Test for step 1
+
+Write a throwaway `main` that calls `read_instructions` and prints each line:
+
+| Input | Expected |
+|---|---|
+| `printf "sa\nrb\n" \| ./test` | two lines, each with its newline |
+| `printf "sa\nrb" \| ./test` | last line stored without `\n` |
+| `printf "" \| ./test` | empty list, returns 1 |
+| a very long input | no leak, no crash |
+
+Run it in WSL or on a campus Linux machine, because PowerShell pipes can add `\r` before `\n`.
+
+Write the header and `checker_read_bonus.c` and send them over, and I'll review them.
