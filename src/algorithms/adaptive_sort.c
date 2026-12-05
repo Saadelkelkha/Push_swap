@@ -1,19 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   push_swap.h                                        :+:      :+:    :+:   */
+/*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/27 10:10:58 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/27 10:17:18 by sel-kelk         ###   ########.fr       */
+/*   Created: 2026-12-05 11:55:17 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:55:17 by asoufi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+#include "../../include/push_swap.h"
 
-#ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
-
-# include <unistd.h>
-# include <stdlib.h>
-
-#endif
+void adaptive_sort(t_ps *ps)
+{
+}
