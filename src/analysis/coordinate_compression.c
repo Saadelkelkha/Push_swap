@@ -13,4 +13,25 @@
 
 void coordinate_compression(t_stack *a)
 {
+	t_node	*current;
+	t_node	*runner;
+	int		count;
+
+	if (!a)
+		return ;
+	count = 0;
+	current = a->top;
+	while(current)
+	{
+		runner = a->top;
+		count = 0;
+		while (runner)
+		{
+			if (current->value > runner->value)
+				count++;
+			runner = runner->next;
+		}
+		current->index = count;
+		current = current->next;
+	}
 }

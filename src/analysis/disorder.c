@@ -19,45 +19,23 @@ double calculate_disorder(t_stack *a)
 	int		mistake;
 	double	disorder;
 
+	if (!a || a->size < 2)
+		return (0.0);
 	mistake = 0;
 	disorder = 0;
 	paires = (a->size * (a->size - 1)) / 2;
-	while (current->next)
+	current = a->top;
+	while (current)
 	{
 		runner = current->next;
 		while (runner)
 		{
-			if (current->value < runner->value)
+			if (current->value > runner->value)
 				mistake++;
 			runner = runner->next;
 		}
 		current = current->next;
 	}
-	disorder = paires / mistake;
+		disorder = (double)mistake / paires;
 	return (disorder);
-}
-
-int main()
-{
-	t_stack a;
-	t_node *node;
-
-	stack_init(&a);
-
-	node  = stack_new_node(5);
-	stack_add_bottom(&a, node);
-
-	node  = stack_new_node(4);
-	stack_add_bottom(&a, node);
-
-	node  = stack_new_node(2);
-	stack_add_bottom(&a, node);
-
-	node  = stack_new_node(1);
-	stack_add_bottom(&a, node);
-
-	printf("disorder : %f", calculate_disorder(&a));
-
-
-
 }
