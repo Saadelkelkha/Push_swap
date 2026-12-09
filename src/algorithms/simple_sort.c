@@ -26,7 +26,7 @@ void simple_sort(t_ps *ps)
 		min = current;
 		min_pos = 0;
 		pos = 0;
-		while (current->next)
+		while (current)
 		{
 			if (current->index < min->index)
 			{
@@ -36,6 +36,7 @@ void simple_sort(t_ps *ps)
 			pos++;
 			current = current->next;
 		}
+		// printf("%dwiwi%d", min_pos, ps->a.size);
 		if(min_pos > ps->a.size / 2)
 		{
 			size = ps->a.size - min_pos;
@@ -48,7 +49,6 @@ void simple_sort(t_ps *ps)
 				op_ra(ps);
 			op_pb(ps);
 		}
-		op_pb(ps);
 	}
 	while (ps->b.size > 0)
 		op_pa(ps);

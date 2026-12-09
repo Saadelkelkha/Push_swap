@@ -14,9 +14,5 @@
 
 void	ft_bzero(void *s, size_t n)
 {
-<<<<<<< .merge_file_va6YOp
 	ft_memset(s, 0, n);
-=======
-	ft_memset(s, '\0', n);
->>>>>>> .merge_file_xHTIMn
 }
