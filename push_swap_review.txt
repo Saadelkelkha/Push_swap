@@ -1,0 +1,3322 @@
+========================================
+       PUSH_SWAP PROJECT TREE
+========================================
+
+========================================
+       SOURCE FILES CONTENT
+========================================
+
+========================================
+FILE: ./include/push_swap.h
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 10:10:58 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/27 10:17:18 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <stdlib.h>
+# include <unistd.h>
+# include <limits.h> /* INT_MAX W INT_MIN */
+#include "../src/DPrintf/ft_dprintf.h"
+#include "../src/Printf/ft_printf.h"
+#include "../src/Libft/libft.h"
+
+/* Node */
+typedef struct s_node
+{
+    int				value;
+    int				index;
+    struct s_node	*next;
+    struct s_node	*prev;
+}   t_node;
+
+/* Stack */
+typedef struct s_stack
+{
+    t_node	*top;
+	t_node	*bottom;  /* NEW */
+    int		size;
+}   t_stack;
+
+/* Statistics */
+typedef struct s_stats
+{
+    int sa;
+    int sb;
+    int ss;
+    int pa;
+    int pb;
+    int ra;
+    int rb;
+    int rr;
+    int rra;
+    int rrb;
+    int rrr;
+}   t_stats;
+
+/* Strategies */
+typedef enum e_strategy
+{
+    SIMPLE,
+    MEDIUM,
+    COMPLEX,
+    ADAPTIVE
+}   t_strategy;
+
+/* Main Context */
+typedef struct s_ps
+{
+    t_stack		a;
+    t_stack		b;
+    t_stats		stats;
+    t_strategy	strategy;
+    double		disorder;
+    int			bench;
+    int			print_ops;
+}   t_ps;
+
+/* Parsing */
+int     parse_args(int argc, char **argv, t_ps *ps);
+int     parse_number(const char *str, int *result);
+int     validate_duplicates(t_stack *a);
+int     validate_input(t_stack *a);
+
+/* utils */
+void    print_error(void);
+void	error_cleanup(t_ps *ps);                              /* NEW */
+
+/* Stack */
+void    stack_init(t_stack *stack);
+void    ps_init(t_ps *ps);                                    /* NEW */
+t_node  *stack_new_node(int value);
+void    stack_add_top(t_stack *stack, t_node *node);
+void    stack_add_bottom(t_stack *stack, t_node *node);       /* NEW */
+t_node  *stack_remove_top(t_stack *stack);
+t_node  *stack_remove_bottom(t_stack *stack);                 /* NEW */
+t_node  *stack_get_at(t_stack *stack, int position);
+void    stack_clear(t_stack *stack);
+void    free_tokens(char **tokens);                           /* NEW */
+
+/* Operations */
+void    op_sa(t_ps *ps);
+void    op_sb(t_ps *ps);
+void    op_ss(t_ps *ps);
+void    op_pa(t_ps *ps);
+void    op_pb(t_ps *ps);
+void    op_ra(t_ps *ps);
+void    op_rb(t_ps *ps);
+void    op_rr(t_ps *ps);
+void    op_rra(t_ps *ps);
+void    op_rrb(t_ps *ps);
+void    op_rrr(t_ps *ps);
+
+/* Algorithms */
+void    simple_sort(t_ps *ps);
+void    medium_sort(t_ps *ps);
+void    complex_sort(t_ps *ps);
+void    adaptive_sort(t_ps *ps);
+
+/* Analysis */
+double  calculate_disorder(t_stack *a);
+void    coordinate_compression(t_stack *a);
+
+/* Utilities */
+int     is_sorted(t_stack *stack);
+int     find_min(t_stack *stack);
+int     find_max(t_stack *stack);
+
+/* Benchmark */
+void    reset_stats(t_stats *stats);
+int     get_total_operations(t_stats *stats);
+void    print_benchmark(t_ps *ps);
+char    *get_strategy_name(t_strategy strategy);
+
+#endif
+
+
+========================================
+FILE: ./push_swap.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/27 10:05:04 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/27 10:14:17 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+static char	*ft_reserve_insert_to_stack(int argc, char **argv, int **a, int **b)
+{
+	int	i;
+
+	*a = malloc(sizeof(int) * (argc - 1));
+	if (!(*a))
+		return (NULL);
+	*b = malloc(sizeof(int) * (argc - 1));
+	if (!(*b))
+		return (free(*a), NULL);
+	i = 1;
+	while(i < argc - 1)
+		(*a)[i] = argv[i++];
+}
+
+int	main(int argc, char **argv)
+{
+	int	*a;
+	int	*b;
+
+	if (argc == 1)
+		return (0);
+	if(ft_reserve_insert_to_stack(argc, argv, &a, &b))
+		return (NULL);
+	
+}
+
+
+========================================
+FILE: ./README.md
+========================================
+# Push_swap
+
+
+========================================
+FILE: ./src/algorithms/adaptive_sort.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   adaptive_sort.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:55:17 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:55:17 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+void adaptive_sort(t_ps *ps)
+{
+}
+
+
+========================================
+FILE: ./src/algorithms/complex_sort.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   complex_sort.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:55:53 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:55:53 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+void complex_sort(t_ps *ps)
+{
+}
+
+
+========================================
+FILE: ./src/algorithms/medium_sort.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:56:14 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:56:14 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+void medium_sort(t_ps *ps)
+{
+}
+
+
+========================================
+FILE: ./src/algorithms/simple_sort.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   simple_sort.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:56:20 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:56:20 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+void simple_sort(t_ps *ps)
+{
+}
+
+
+========================================
+FILE: ./src/analysis/coordinate_compression.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   coordinate_compression.c                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:53:53 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:53:53 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+void coordinate_compression(t_stack *a)
+{
+	t_node	*current;
+	t_node	*runner;
+	int		count;
+
+	if (!a)
+		return ;
+	count = 0;
+	current = a->top;
+	while(current)
+	{
+		runner = a->top;
+		count = 0;
+		while (runner)
+		{
+			if (current->value > runner->value)
+				count++;
+			runner = runner->next;
+		}
+		current->index = count;
+		current = current->next;
+	}
+}
+
+
+========================================
+FILE: ./src/analysis/disorder.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   disorder.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:51:05 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:51:05 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+double calculate_disorder(t_stack *a)
+{
+	t_node	*current;
+	t_node	*runner;
+	int		paires;
+	int		mistake;
+	double	disorder;
+
+	if (!a || a->size < 2)
+		return (0.0);
+	mistake = 0;
+	disorder = 0;
+	paires = (a->size * (a->size - 1)) / 2;
+	current = a->top;
+	while (current)
+	{
+		runner = current->next;
+		while (runner)
+		{
+			if (current->value > runner->value)
+				mistake++;
+			runner = runner->next;
+		}
+		current = current->next;
+	}
+		disorder = (double)mistake / paires;
+	return (disorder);
+}
+
+
+========================================
+FILE: ./src/benchmark/benchmark.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   benchmark.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026-12-05 11:57:20 by asoufi            #+#    #+#             */
+/*   Updated: 2026-12-05 11:57:20 by asoufi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+#include "../../include/push_swap.h"
+
+int get_total_operations(t_stats *stats)
+{
+	if (!stats)
+		return (0);
+	return(stats->pa + stats->pb + stats->ra +
+		stats->rb + stats->rr + stats->rra +
+		stats->rrb + stats->rrr + stats->sa +
+		stats->sb + stats->ss);
+}
+
+void print_benchmark(t_ps *ps)
+{
+	int total_ops;
+	int disorder_percent;
+
+	if (!ps || !ps->bench)
+		return ;
+	total_ops = get_total_operations(&ps->stats);
+	disorder_percent = (int)(ps->disorder * 100);
+	ft_dprintf(2, "[bench] Strategy: %s\n",
+		get_strategy_name(ps->strategy));
+	ft_dprintf(2, "[bench] Disorder: %d%%\n",
+		disorder_percent);
+	ft_dprintf(2, "[bench] Total operations: %d\n", total_ops);
+	ft_dprintf(2, "[bench] sa: %d | sb: %d | ss: %d\n",
+		ps->stats.sa, ps->stats.sb, ps->stats.ss);
+	ft_dprintf(2, "[bench] pa: %d | pb: %d\n",
+		ps->stats.pa, ps->stats.pb);
+	ft_dprintf(2, "[bench] ra: %d | rb: %d | rr: %d\n",
+		 ps->stats.ra, ps->stats.rb, ps->stats.rr);
+	ft_dprintf(2, "[bench] rra: %d | rrb: %d | rrr: %d\n",
+		ps->stats.rra, ps->stats.rrb, ps->stats.rrr);
+}
+
+char *get_strategy_name(t_strategy strategy)
+{
+	if (strategy == SIMPLE)
+		return ("Simple");
+	else if(strategy == MEDIUM)
+		return ("Medium");
+	else if(strategy == COMPLEX)
+		return ("Complex");
+	else if(strategy == ADAPTIVE)
+		return ("Adaptive");
+	return (NULL);
+}
+
+
+========================================
+FILE: ./src/DPrintf/ft_dprint.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/05 11:45:31 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/05 11:45:33 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_dprintf.h"
+
+void	ft_putchar(char c, int *count, int fd)
+{
+	write(fd, &c, 1);
+	(*count)++;
+}
+
+void	ft_putnbr(long nb, int *count, int fd)
+{
+	long	n;
+	char	*s;
+
+	n = nb;
+	s = "0123456789";
+	if (n < 0)
+	{
+		write(fd, "-", 1);
+		n = -n;
+		(*count)++;
+	}
+	if (n >= 10)
+	{
+		ft_putnbr(n / 10, count, fd);
+		n = n % 10;
+	}
+	(*count)++;
+	write(fd, &s[n], 1);
+}
+
+void	ft_putstr(char *str, int *count, int fd)
+{
+	if (!str)
+	{
+		ft_putstr("(null)", count, fd);
+		return ;
+	}
+	while (*str)
+	{
+		write(fd, str, 1);
+		str++;
+		(*count)++;
+	}
+}
+
+void	ft_putnbrhex(unsigned long nb, char *s, int *count, int fd)
+{
+	if (nb >= 16)
+	{
+		ft_putnbrhex(nb / 16, s, count, fd);
+		nb = nb % 16;
+	}
+	(*count)++;
+	write(fd, &s[nb], 1);
+}
+
+
+========================================
+FILE: ./src/DPrintf/ft_dprintf.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 10:23:33 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/10 11:18:40 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_dprintf.h"
+
+void	ft_putptr(void *ptr, int *count, int fd)
+{
+	unsigned long	c_ptr;
+
+	c_ptr = (unsigned long) ptr;
+	if (c_ptr == 0)
+	{
+		ft_putstr("(nil)", count, fd);
+		return ;
+	}
+	ft_putstr("0x", count, fd);
+	ft_putnbrhex(c_ptr, "0123456789abcdef", count, fd);
+}
+
+void	ft_check_print(const char format, va_list *ap, int *count, int fd)
+{
+	if (format == 'c')
+		ft_putchar(va_arg(*ap, int), count, fd);
+	else if (format == 's')
+		ft_putstr(va_arg(*ap, char *), count, fd);
+	else if (format == 'p')
+		ft_putptr(va_arg(*ap, void *), count, fd);
+	else if (format == 'd' || format == 'i')
+		ft_putnbr(va_arg(*ap, int), count, fd);
+	else if (format == 'u')
+		ft_putnbr(va_arg(*ap, unsigned int), count, fd);
+	else if (format == 'x')
+		ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789abcdef", count, fd);
+	else if (format == 'X')
+		ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789ABCDEF", count, fd);
+	else if (format == '%')
+		ft_putchar('%', count, fd);
+	else
+	{
+		ft_putchar('%', count, fd);
+		ft_putchar(format, count, fd);
+	}
+}
+
+int	ft_dprintf(int fd ,const char *format, ...)
+{
+	va_list	ap;
+	int		count;
+
+	if (!format)
+		return (-1);
+	count = 0;
+	va_start(ap, format);
+	while (*format)
+	{
+		if (*format == '%')
+		{
+			format++;
+			if (!*format)
+			{
+				va_end(ap);
+				return (-1);
+			}
+			ft_check_print(*format, &ap, &count, fd);
+		}
+		else
+			ft_putchar(*format, &count, fd);
+		format++;
+	}
+	va_end(ap);
+	return (count);
+}
+
+
+========================================
+FILE: ./src/DPrintf/ft_dprintf.h
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 10:24:54 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/10 11:19:25 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
+
+# include <unistd.h>
+# include <stdarg.h>
+
+int		ft_dprintf(int fd, const char *format, ...);
+void	ft_check_print(const char format, va_list *ap, int *count, int fd);
+void	ft_putptr(void *ptr, int *count, int fd);
+void	ft_putnbrhex(unsigned long nb, char *s, int *count, int fd);
+void	ft_putstr(char *str, int *count, int fd);
+void	ft_putnbr(long nb, int *count, int fd);
+void	ft_putchar(char c, int *count, int fd);
+
+#endif
+
+
+========================================
+FILE: ./src/DPrintf/Makefile
+========================================
+NAME = libftdprintf.a
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = ft_dprintf.c ft_dprint.c
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
+%.o: %.c ft_dprintf.h
+	$(CC) $(CFLAGS) -c $< -o $@
+clean:
+	rm -f $(OBJS)
+fclean: clean
+	rm -f $(NAME)
+re: fclean all
+
+.PHONY: all clean fclean re
+.SECONDARY: $(OBJS)
+
+
+========================================
+FILE: ./src/DPrintf/README.md
+========================================
+# ft_dprintf
+
+## Description
+
+`ft_dprintf` re-implements the behavior of `printf()` with an additional file descriptor parameter.
+
+The goal is to learn how variadic functions work (`<stdarg.h>`) and how to control output destinations using file descriptors and `write()`.
+
+```c
+int ft_dprintf(int fd, const char *format, ...);
+```
+
+It writes formatted output to the specified file descriptor using `write()` and returns the number of characters printed.
+
+Unlike the real `printf`, it does not manage a buffer: each character is written directly.
+
+## Supported conversions
+
+- `%c` — character
+- `%s` — string (`NULL` prints `(null)`)
+- `%p` — pointer (`NULL` prints `(nil)`)
+- `%d` / `%i` — signed integer
+- `%u` — unsigned integer
+- `%x` — lowercase hexadecimal
+- `%X` — uppercase hexadecimal
+- `%%` — literal percent sign
+
+## Usage
+
+Include `ft_printf.h` and link the static library:
+
+```c
+#include "ft_printf.h"
+
+int main(void)
+{
+    ft_dprintf(1, "Hello from stdout\n");
+    ft_dprintf(2, "Hello from stderr\n");
+    ft_dprintf(2, "Number: %d\n", 42);
+    return (0);
+}
+```
+
+File descriptors:
+
+| FD | Destination |
+|---|---|
+| `0` | Standard input |
+| `1` | Standard output (`stdout`) |
+| `2` | Standard error (`stderr`) |
+
+## Compilation
+
+```sh
+make
+make clean
+make fclean
+make re
+```
+
+The Makefile builds:
+
+```text
+libftdprintf.a
+```
+
+To link it:
+
+```sh
+cc main.c libftdprintf.a -o test
+```
+
+## Algorithm and data structures
+
+`ft_dprintf` makes a single pass over the format string:
+
+1. Initializes the variadic argument list using `va_start`.
+2. Reads the format string character by character.
+3. Sends normal characters directly to the output file descriptor.
+4. When encountering `%`, calls `ft_check_print()` to identify the conversion.
+5. Uses the appropriate printing function.
+6. Calls `va_end()` and returns the total number of characters printed.
+
+### Design choices
+
+- **File descriptor:** Every printing function receives `fd`, allowing output to any valid file descriptor.
+- **Dispatcher:** `ft_check_print()` handles conversion selection.
+- **Variadic arguments:** `va_list` is passed by pointer so the argument cursor advances correctly.
+- **Counter:** An integer passed by pointer tracks the number of printed characters.
+- **Numbers:** Recursive functions print digits from most significant to least significant.
+- **Memory:** No dynamic allocation is required.
+
+## Resources
+
+- `man 3 printf`
+- `man 3 stdarg`
+- `man 2 write`
+- `man 1 ar`
+- cppreference: Variadic arguments
+- The 42 Norm
+
+**Use of AI:** AI was used as a learning aid for understanding variadic functions, argument promotions, `va_list`, file descriptors, and implementation concepts.
+
+
+========================================
+FILE: ./src/Libft/ft_atoi.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_atoi.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 10:05:31 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 11:56:04 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_atoi(const char *nptr)
+{
+	int		i;
+	int		sign;
+	long	n;
+
+	i = 0;
+	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
+		i++;
+	sign = 1;
+	if (nptr[i] == '-')
+	{
+		sign = -sign;
+		i++;
+	}
+	else if (nptr[i] == '+')
+		i++;
+	n = 0;
+	while (nptr[i] >= '0' && nptr[i] <= '9')
+	{
+		n = (n * 10) + (nptr[i] - '0');
+		i++;
+	}
+	return ((int)(sign * n));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_bzero.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_bzero.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 10:51:58 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 09:46:07 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_bzero(void *s, size_t n)
+{
+	ft_memset(s, '\0', n);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_calloc.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 10:30:55 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/15 08:26:11 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	void	*rp;
+
+	if (size && nmemb > (SIZE_MAX / size))
+		return (NULL);
+	if (nmemb == 0 || size == 0)
+	{
+		nmemb = 1;
+		size = 1;
+	}
+	rp = malloc(nmemb * size);
+	if (!rp)
+		return (NULL);
+	ft_bzero(rp, (nmemb * size));
+	return (rp);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_isalnum.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isalnum.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/12 17:41:59 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/17 14:44:38 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+int	ft_isalnum(int c)
+{
+	return (ft_isalpha(c) || ft_isdigit(c));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_isalpha.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isalpha.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/12 16:47:07 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/12 17:00:48 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_isalpha(int c)
+{
+	if ((c >= 65 && c <= 90) || (c >= 97 && c <= 122))
+		return (1);
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_isascii.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isascii.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 08:43:35 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/13 08:52:55 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_isascii(int c)
+{
+	if (c >= 0 && c <= 127)
+		return (1);
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_isdigit.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isdigit.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/12 17:01:46 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/12 17:10:02 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_isdigit(int c)
+{
+	if (c >= 48 && c <= 57)
+		return (1);
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_isprint.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_isprint.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 08:53:25 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/18 11:35:02 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_isprint(int c)
+{
+	return (c >= 32 && c <= 126);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_itoa.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/15 16:07:59 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/21 14:06:41 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+static	char	*ft_convert_nbr(int n, char *str, int is_nega, int count)
+{
+	long	nbr;
+	int		i;
+
+	nbr = n;
+	i = 0;
+	str[count] = '\0';
+	if (n == 0)
+		str[0] = '0';
+	if (is_nega == 1)
+	{
+		nbr = -nbr;
+		str[i] = '-';
+	}
+	i++;
+	while (nbr > 0)
+	{
+		str[count - i] = (nbr % 10) + '0';
+		nbr /= 10;
+		i++;
+	}
+	return (str);
+}
+
+char	*ft_itoa(int n)
+{
+	long	nbr;
+	char	*str;
+	int		count;
+	int		is_nega;
+
+	nbr = n;
+	count = 0;
+	is_nega = 0;
+	if (nbr < 0)
+	{
+		nbr = -nbr;
+		is_nega = 1;
+		count++;
+	}
+	while (nbr >= 10)
+	{
+		count++;
+		nbr /= 10;
+	}
+	count++;
+	str = malloc(sizeof(char) * (count + 1));
+	if (!str)
+		return (NULL);
+	return (ft_convert_nbr(n, str, is_nega, count));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstadd_back.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 11:44:00 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 08:49:42 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_lstadd_back(t_list **lst, t_list *new)
+{
+	if (lst && new)
+	{
+		if (*lst)
+			ft_lstlast(*lst)->next = new;
+		else
+			(*lst) = new;
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstadd_front.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstadd_front.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 10:32:56 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 11:18:22 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_lstadd_front(t_list **lst, t_list *new)
+{
+	if (lst && new)
+	{
+		new->next = *lst;
+		*lst = new;
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstclear.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstclear.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 19:12:11 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 09:00:20 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_lstclear(t_list **lst, void (*del)(void *))
+{
+	t_list	*next;
+
+	if (lst && del)
+	{
+		while (*lst)
+		{
+			next = (*lst)->next;
+			ft_lstdelone((*lst), del);
+			*lst = next;
+		}
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstdelone.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstdelone.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 19:01:30 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 11:55:30 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_lstdelone(t_list *lst, void (*del)(void *))
+{
+	if (lst && del)
+	{
+		del(lst->content);
+		free(lst);
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstiter.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstiter.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/17 08:06:40 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 09:06:50 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_lstiter(t_list *lst, void (*f)(void *))
+{
+	while (lst && f)
+	{
+		f(lst->content);
+		lst = lst->next;
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstlast.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstlast.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 11:32:40 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 11:51:41 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+t_list	*ft_lstlast(t_list *lst)
+{
+	if (lst)
+	{
+		while (lst->next)
+			lst = lst->next;
+	}
+	return (lst);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstmap.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstmap.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/17 08:14:14 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 11:56:35 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
+{
+	t_list	*new_lst;
+	t_list	*first_node;
+	void	*content;
+
+	if (!lst || !f || !del)
+		return (NULL);
+	first_node = NULL;
+	while (lst)
+	{
+		content = f(lst->content);
+		new_lst = ft_lstnew(content);
+		if (!new_lst)
+		{
+			del(content);
+			ft_lstclear(&first_node, del);
+			return (NULL);
+		}
+		ft_lstadd_back(&first_node, new_lst);
+		lst = lst->next;
+	}
+	return (first_node);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstnew.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstnew.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 10:18:00 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 10:31:41 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+t_list	*ft_lstnew(void *content)
+{
+	t_list	*lst;
+
+	lst = malloc(sizeof(t_list));
+	if (!lst)
+		return (NULL);
+	lst->content = content;
+	lst->next = NULL;
+	return (lst);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_lstsize.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 11:21:01 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 08:41:42 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+int	ft_lstsize(t_list *lst)
+{
+	int	count;
+
+	count = 0;
+	while (lst)
+	{
+		lst = lst->next;
+		count++;
+	}
+	return (count);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_memchr.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memchr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 08:24:33 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/20 08:39:01 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	*ft_memchr(const void *s, int c, size_t n)
+{
+	size_t			i;
+	unsigned char	*ps;
+
+	ps = (unsigned char *) s;
+	i = 0;
+	while (i < n)
+	{
+		if (ps[i] == (unsigned char)c)
+			return ((void *)(ps + i));
+		i++;
+	}
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_memcmp.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memcmp.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 09:26:38 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/17 13:57:29 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+int	ft_memcmp(const void *s1, const void *s2, size_t n)
+{
+	size_t			i;
+	unsigned char	*ps1;
+	unsigned char	*ps2;
+
+	ps1 = (unsigned char *) s1;
+	ps2 = (unsigned char *) s2;
+	i = 0;
+	while (i < n)
+	{
+		if (ps1[i] != ps2[i])
+			return (ps1[i] - ps2[i]);
+		i++;
+	}
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_memcpy.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 11:14:09 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 09:56:29 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
+{
+	size_t			i;
+	unsigned char	*ps;
+	unsigned char	*pd;
+
+	ps = (unsigned char *) src;
+	pd = (unsigned char *) dest;
+	i = 0;
+	while (n > 0)
+	{
+		pd[i] = ps[i];
+		i++;
+		n--;
+	}
+	return (dest);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_memmove.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memmove.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 11:47:17 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 10:35:04 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	*ft_memmove(void *dest, const void *src, size_t n)
+{
+	unsigned char	*pd;
+	unsigned char	*ps;
+
+	pd = (unsigned char *)dest;
+	ps = (unsigned char *)src;
+	if (pd > ps)
+	{
+		while (n > 0)
+		{
+			pd[n - 1] = ps[n - 1];
+			n--;
+		}
+	}
+	else
+		ft_memcpy(dest, src, n);
+	return (dest);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_memset.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_memset.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 09:09:34 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/13 11:03:40 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	*ft_memset(void *s, int c, size_t n)
+{
+	size_t			i;
+	unsigned char	*p;
+
+	p = (unsigned char *) s;
+	i = 0;
+	while (n > 0)
+	{
+		p[i] = c;
+		i++;
+		n--;
+	}
+	return (s);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_putchar_fd.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putchar_fd.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 09:42:30 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 09:50:22 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_putchar_fd(char c, int fd)
+{
+	write(fd, &c, 1);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_putendl_fd.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putendl_fd.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 09:56:19 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/21 14:38:58 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_putendl_fd(char *s, int fd)
+{
+	if (s)
+	{
+		write(fd, s, ft_strlen(s));
+		write(fd, "\n", 1);
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_putnbr_fd.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putnbr_fd.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 10:03:29 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/17 13:59:25 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_putnbr_fd(int n, int fd)
+{
+	long	nbr;
+	char	c;
+
+	nbr = n;
+	if (nbr < 0)
+	{
+		write(fd, "-", 1);
+		nbr = -nbr;
+	}
+	if (nbr >= 10)
+		ft_putnbr_fd((nbr / 10), fd);
+	c = (nbr % 10) + '0';
+	write(fd, &c, 1);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_putstr_fd.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 09:50:47 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/21 14:35:23 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+void	ft_putstr_fd(char *s, int fd)
+{
+	if (s)
+		write(fd, s, ft_strlen(s));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_split.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/15 12:03:52 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 11:53:38 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+static	int	ft_count_words(char const *s, char c)
+{
+	int	count;
+
+	count = 0;
+	while (*s)
+	{
+		if (*s != c && (*(s + 1) == c || *(s + 1) == '\0'))
+			count++;
+		s++;
+	}
+	return (count);
+}
+
+static void	*ft_free(char **arr, int i)
+{
+	while (i > 0)
+		free(arr[--i]);
+	free(arr);
+	return (NULL);
+}
+
+static char	**fill_array(char const *s, char c, char **arr, int idx)
+{
+	int	i;
+
+	i = 0;
+	while (s[i] && !(s[i] == c))
+		i++;
+	if (i > 0)
+	{
+		arr[idx] = ft_substr(s, 0, i);
+		if (!arr[idx])
+			return (ft_free(arr, idx));
+		while (s[i] && s[i] == c)
+			i++;
+		if (s[i])
+			return (fill_array(s + i, c, arr, idx + 1));
+		arr[idx + 1] = NULL;
+	}
+	else
+		arr[idx] = NULL;
+	return (arr);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	char	**arr;
+	char	*str;
+	char	set[2];
+
+	set[0] = c;
+	set[1] = '\0';
+	if (!s)
+		return (NULL);
+	str = ft_strtrim(s, set);
+	if (!str)
+		return (NULL);
+	arr = malloc((ft_count_words(str, c) + 1) * sizeof(char *));
+	if (!arr)
+	{
+		free(str);
+		return (NULL);
+	}
+	if (!fill_array(str, c, arr, 0))
+	{
+		free(str);
+		return (NULL);
+	}
+	free(str);
+	return (arr);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strchr.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strchr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 17:23:50 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 14:24:27 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+char	*ft_strchr(const char *s, int c)
+{
+	char	*sc;
+
+	sc = (char *)s;
+	while (*sc)
+	{
+		if (*sc == (char)c)
+			return (sc);
+		sc++;
+	}
+	if (*sc == (char)c)
+		return (sc);
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strdup.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strdup.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 10:47:32 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/20 10:54:23 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strdup(const char *s)
+{
+	char	*c;
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	c = malloc(i + 1);
+	if (!c)
+		return (0);
+	i = 0;
+	while (s[i])
+	{
+		c[i] = s[i];
+		i++;
+	}
+	c[i] = s[i];
+	return (c);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_striteri.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_striteri.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 09:34:24 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 09:41:35 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+void	ft_striteri(char *s, void (*f)(unsigned int, char *))
+{
+	unsigned int	i;
+
+	i = 0;
+	if (s)
+	{
+		while (s[i])
+		{
+			f(i, (s + i));
+			i++;
+		}
+	}
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strjoin.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strjoin.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/15 08:54:56 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/21 10:04:36 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	char	*conc;
+	size_t	len_s1;
+	size_t	len_s2;
+
+	if (!s1 || !s2)
+		return (NULL);
+	len_s1 = ft_strlen(s1);
+	len_s2 = ft_strlen(s2);
+	conc = ft_calloc(len_s1 + len_s2 + 1, 1);
+	if (!conc)
+		return (NULL);
+	ft_strlcat(conc, s1, len_s1 + 1);
+	ft_strlcat(conc, s2, len_s1 + len_s2 + 1);
+	return (conc);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strlcat.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlcat.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 16:53:33 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 11:35:31 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
+{
+	size_t	i;
+	size_t	j;
+	size_t	srclen;
+
+	i = 0;
+	while (i < size && dst[i] != '\0')
+		i++;
+	srclen = ft_strlen(src);
+	if (i < size)
+	{
+		j = 0;
+		while ((i + j + 1) < size && src[j] != '\0')
+		{
+			dst[i + j] = src[j];
+			j++;
+		}
+		dst[i + j] = '\0';
+		return (i + srclen);
+	}
+	return (size + srclen);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strlcpy.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlcpy.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 14:58:28 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 10:45:35 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
+{
+	size_t	i;
+
+	i = 0;
+	if (size > 0)
+	{
+		while (src[i] && i < size - 1)
+		{
+			dst[i] = src[i];
+			i++;
+		}
+		dst[i] = '\0';
+	}
+	return (ft_strlen(src));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strlen.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strlen.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 09:00:46 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/13 09:57:30 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+size_t	ft_strlen(const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i])
+		i++;
+	return (i);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strmapi.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strmapi.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/16 09:12:23 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/16 09:33:21 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char))
+{
+	unsigned int	size;
+	unsigned int	i;
+	char			*str;
+
+	if (!s)
+		return (NULL);
+	size = ft_strlen(s);
+	str = malloc(size + 1);
+	if (!str)
+		return (NULL);
+	i = 0;
+	while (s[i])
+	{
+		str[i] = f(i, s[i]);
+		i++;
+	}
+	str[i] = '\0';
+	return (str);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strncmp.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 08:05:02 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 15:19:03 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
+{
+	size_t	i;
+
+	if (n == 0)
+		return (0);
+	i = 0;
+	while (s1[i] != '\0' && i < n - 1 && s2[i] == s1[i])
+		i++;
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strnstr.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strnstr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 09:39:58 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/20 09:25:54 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strnstr(const char *big, const char *little, size_t len)
+{
+	size_t	i;
+	size_t	j;
+
+	if (*little == '\0')
+		return ((char *)(big));
+	i = 0;
+	while (i < len && big[i] != '\0')
+	{
+		j = 0;
+		while (i + j < len && big[i + j] == little[j] && big[i + j] != '\0')
+			j++;
+		if (little[j] == '\0' && i + j <= len)
+			return ((char *)(big + i));
+		i++;
+	}
+	return (0);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strrchr.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strrchr.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 17:36:11 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/19 14:50:33 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+char	*ft_strrchr(const char *s, int c)
+{
+	char	*sc;
+	char	*lo;
+
+	sc = (char *)s;
+	lo = 0;
+	while (*sc)
+	{
+		if (*sc == (char)c)
+			lo = sc;
+		sc++;
+	}
+	if (*sc == (char)c)
+		return (sc);
+	return (lo);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_strtrim.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/15 09:42:07 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/20 14:26:53 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_strtrim(char const *s1, char const *set)
+{
+	size_t	start;
+	size_t	end;
+
+	if (!s1 || !set)
+		return (NULL);
+	start = 0;
+	while (s1[start] && ft_strchr(set, s1[start]))
+		start++;
+	end = ft_strlen(s1);
+	while (end > start && ft_strchr(set, s1[end - 1]))
+		end--;
+	return (ft_substr(s1, start, end - start));
+}
+
+
+========================================
+FILE: ./src/Libft/ft_substr.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_substr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/14 10:56:37 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 11:55:04 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+char	*ft_substr(char const *s, unsigned int start, size_t len)
+{
+	size_t	len_s;
+	char	*sub;
+
+	if (!s)
+		return (ft_strdup(""));
+	len_s = ft_strlen(s);
+	if (start >= len_s)
+		return (ft_strdup(""));
+	if (len > (len_s - start))
+		len = len_s - start;
+	sub = malloc(len + 1);
+	if (!sub)
+		return (NULL);
+	ft_strlcpy(sub, s + start, len + 1);
+	return (sub);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_tolower.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_tolower.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 17:20:01 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/13 17:22:47 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_tolower(int c)
+{
+	if (c >= 65 && c <= 90)
+		return (c + 32);
+	return (c);
+}
+
+
+========================================
+FILE: ./src/Libft/ft_toupper.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_toupper.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 17:15:37 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/13 17:19:37 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+int	ft_toupper(int c)
+{
+	if (c >= 97 && c <= 122)
+		return (c - 32);
+	return (c);
+}
+
+
+========================================
+FILE: ./src/Libft/libft.h
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   libft.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/13 09:37:15 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/10/22 12:06:16 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef LIBFT_H
+# define LIBFT_H
+
+# include <stdlib.h>
+# include <stddef.h>
+# include <stdint.h>
+# include <unistd.h>
+
+typedef struct s_list
+{
+	void			*content;
+	struct s_list	*next;
+}	t_list;
+
+int		ft_isalnum(int c);
+int		ft_isalpha(int c);
+int		ft_isascii(int c);
+int		ft_isdigit(int c);
+int		ft_isprint(int c);
+void	*ft_memset(void *s, int c, size_t n);
+size_t	ft_strlen(const char *s);
+void	ft_bzero(void *s, size_t n);
+void	*ft_memcpy(void *dest, const void *src, size_t n);
+void	*ft_memmove(void *dest, const void *src, size_t n);
+size_t	ft_strlcpy(char *dst, const char *src, size_t size);
+size_t	ft_strlcat(char *dst, const char *src, size_t size);
+int		ft_toupper(int c);
+int		ft_tolower(int c);
+char	*ft_strchr(const char *s, int c);
+char	*ft_strrchr(const char *s, int c);
+int		ft_strncmp(const char *s1, const char *s2, size_t n);
+void	*ft_memchr(const void *s, int c, size_t n);
+int		ft_memcmp(const void *s1, const void *s2, size_t n);
+char	*ft_strnstr(const char *big, const char *little, size_t len);
+int		ft_atoi(const char *nptr);
+void	*ft_calloc(size_t nmemb, size_t size);
+char	*ft_strdup(const char *s);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*ft_strjoin(char const *s1, char const *s2);
+char	*ft_strtrim(char const *s1, char const *set);
+char	**ft_split(char const *s, char c);
+char	*ft_itoa(int n);
+char	*ft_strmapi(char const *s, char (*f)(unsigned int, char));
+void	ft_striteri(char *s, void (*f)(unsigned int, char *));
+void	ft_putchar_fd(char c, int fd);
+void	ft_putstr_fd(char *s, int fd);
+void	ft_putendl_fd(char *s, int fd);
+void	ft_putnbr_fd(int n, int fd);
+t_list	*ft_lstnew(void *content);
+void	ft_lstadd_front(t_list **lst, t_list *new);
+int		ft_lstsize(t_list *lst);
+t_list	*ft_lstlast(t_list *lst);
+void	ft_lstadd_back(t_list **lst, t_list *new);
+void	ft_lstdelone(t_list *lst, void (*del)(void *));
+void	ft_lstclear(t_list **lst, void (*del)(void *));
+void	ft_lstiter(t_list *lst, void (*f)(void *));
+t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *));
+
+#endif
+
+
+========================================
+FILE: ./src/Libft/Makefile
+========================================
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/10/17 09:43:55 by sel-kelk          #+#    #+#              #
+#    Updated: 2026/10/26 17:36:25 by sel-kelk         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
+NAME = libft.a
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.c ft_strlen.c ft_memset.c ft_bzero.c ft_memcpy.c ft_memmove.c ft_strlcpy.c ft_strlcat.c ft_toupper.c ft_tolower.c ft_strchr.c ft_strrchr.c ft_strncmp.c ft_memchr.c ft_memcmp.c ft_strnstr.c ft_atoi.c ft_calloc.c ft_strdup.c ft_substr.c ft_strjoin.c ft_strtrim.c ft_split.c ft_itoa.c ft_strmapi.c ft_striteri.c ft_putchar_fd.c ft_putstr_fd.c ft_putendl_fd.c ft_putnbr_fd.c ft_lstnew.c ft_lstadd_front.c ft_lstsize.c ft_lstlast.c ft_lstadd_back.c ft_lstdelone.c ft_lstclear.c ft_lstiter.c ft_lstmap.c
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
+%.o: %.c libft.h
+	$(CC) $(CFLAGS) -c $< -o $@
+clean:
+	rm -f $(OBJS)
+fclean: clean
+	rm -f $(NAME)
+re: fclean all
+
+.PHONY: all clean fclean re
+.SECONDARY: $(OBJS)
+
+
+========================================
+FILE: ./src/Libft/README.md
+========================================
+## Description
+
+Libft is my first own C library. The goal is to re-implement standard libc functions and build a set of general-purpose functions that I can reuse in my future 42 projects.
+
+The library, `libft.a`, is built with `ar` and is made of the following files, all at the root of the repository:
+
+- **`Makefile`**: compiles the sources with `cc -Wall -Wextra -Werror` and creates `libft.a`. It contains the rules `$(NAME)`, `all`, `clean`, `fclean` and `re`, and does not relink unnecessarily.
+- **`libft.h`**: the header file. It contains the prototypes of all the functions and the declaration of the `t_list` structure used by the linked list functions.
+- **`ft_*.c`**: the source files, one per function, split in three parts:
+  - **Libc functions**: `ft_` versions of `isalpha`, `isdigit`, `isalnum`, `isascii`, `isprint`, `strlen`, `memset`, `bzero`, `memcpy`, `memmove`, `strlcpy`, `strlcat`, `toupper`, `tolower`, `strchr`, `strrchr`, `strncmp`, `memchr`, `memcmp`, `strnstr`, `atoi`, `calloc`, `strdup`.
+  - **Additional functions**: `ft_substr`, `ft_strjoin`, `ft_strtrim`, `ft_split`, `ft_itoa`, `ft_strmapi`, `ft_striteri`, `ft_putchar_fd`, `ft_putstr_fd`, `ft_putendl_fd`, `ft_putnbr_fd`.
+  - **Linked list functions** (using `t_list`): `ft_lstnew`, `ft_lstadd_front`, `ft_lstsize`, `ft_lstlast`, `ft_lstadd_back`, `ft_lstdelone`, `ft_lstclear`, `ft_lstiter`, `ft_lstmap`.
+
+## Instructions
+
+Compile the library from the root of the repository:
+
+```bash
+make        # build libft.a
+make clean  # remove object files
+make fclean # remove object files and libft.a
+make re     # rebuild everything
+```
+
+Use it in your own program:
+
+```c
+#include "libft.h"
+```
+
+```bash
+cc -Wall -Wextra -Werror main.c libft.a -o program_name
+```
+
+## Resources
+
+- `man` pages of the re-implemented functions
+
+
+========================================
+FILE: ./src/operations/push.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 10:30:58 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/12/01 10:30:58 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+static int	push_top(t_stack *from, t_stack *to)
+{
+	t_node	*top;
+
+	if (!from || !to || !from->top)
+		return (0);
+	top = stack_remove_top(from);
+	if (!top)
+		return (0);
+	stack_add_top(to, top);
+	return (1);
+}
+
+void	op_pa(t_ps *ps)
+{
+	if (!ps || !push_top(&ps->b, &ps->a))
+		return ;
+	ps->stats.pa++;
+	if (ps->print_ops)
+		ft_printf("pa\n");
+}
+
+void	op_pb(t_ps *ps)
+{
+	if (!ps || !push_top(&ps->a, &ps->b))
+		return ;
+	ps->stats.pb++;
+	if (ps->print_ops)
+		ft_printf("pb\n");
+}
+
+
+========================================
+FILE: ./src/operations/reverse_rotate.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 11:28:10 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/12/01 11:28:10 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+static int	rotate_down(t_stack *s)
+{
+	t_node	*bottom;
+
+	if (!s || s->size < 2)
+		return (0);
+	bottom = stack_remove_bottom(s);
+	if (!bottom)
+		return (0);
+	stack_add_top(s, bottom);
+	return (1);
+}
+
+void	op_rra(t_ps *ps)
+{
+	if (!ps || !rotate_down(&ps->a))
+		return ;
+	ps->stats.rra++;
+	if (ps->print_ops)
+		ft_printf("rra\n");
+}
+
+void	op_rrb(t_ps *ps)
+{
+	if (!ps || !rotate_down(&ps->b))
+		return ;
+	ps->stats.rrb++;
+	if (ps->print_ops)
+		ft_printf("rrb\n");
+}
+
+void	op_rrr(t_ps *ps)
+{
+	int	rra_return;
+	int	rrb_return;
+
+	if (!ps)
+		return ;
+	rra_return = rotate_down(&ps->a);
+	rrb_return = rotate_down(&ps->b);
+	if (!rra_return && !rrb_return)
+		return ;
+	ps->stats.rrr++;
+	if (ps->print_ops)
+		ft_printf("rrr\n");
+}
+
+
+========================================
+FILE: ./src/operations/rotate.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   rotate.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 11:16:52 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/12/01 11:16:52 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+static int	rotate_up(t_stack *s)
+{
+	t_node	*top;
+
+	if (!s || s->size < 2)
+		return (0);
+	top = stack_remove_top(s);
+	if (!top)
+		return (0);
+	stack_add_bottom(s, top);
+	return (1);
+}
+
+void	op_ra(t_ps *ps)
+{
+	if (!ps || !rotate_up(&ps->a))
+		return ;
+	ps->stats.ra++;
+	if (ps->print_ops)
+		ft_printf("ra\n");
+}
+
+void	op_rb(t_ps *ps)
+{
+	if (!ps || !rotate_up(&ps->b))
+		return ;
+	ps->stats.rb++;
+	if (ps->print_ops)
+		ft_printf("rb\n");
+}
+
+void	op_rr(t_ps *ps)
+{
+	int	ra_return;
+	int	rb_return;
+
+	if (!ps)
+		return ;
+	ra_return = rotate_up(&ps->a);
+	rb_return = rotate_up(&ps->b);
+	if (!ra_return && !rb_return)
+		return ;
+	ps->stats.rr++;
+	if (ps->print_ops)
+		ft_printf("rr\n");
+}
+
+
+========================================
+FILE: ./src/operations/swap.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   swap.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 10:45:28 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/12/01 10:45:28 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+static int	swap_top(t_stack *s)
+{
+	int	value_f;
+	int	index_f;
+
+	if (!s || s->size < 2)
+		return (0);
+	value_f = s->top->value;
+	index_f = s->top->index;
+	s->top->value = s->top->next->value;
+	s->top->index = s->top->next->index;
+	s->top->next->value = value_f;
+	s->top->next->index = index_f;
+	return (1);
+}
+
+void	op_sa(t_ps *ps)
+{
+	if (!ps || !swap_top(&ps->a))
+		return ;
+	ps->stats.sa++;
+	if (ps->print_ops)
+		ft_printf("sa\n");
+}
+
+void	op_sb(t_ps *ps)
+{
+	if (!ps || !swap_top(&ps->b))
+		return ;
+	ps->stats.sb++;
+	if (ps->print_ops)
+		ft_printf("sb\n");
+}
+
+void	op_ss(t_ps *ps)
+{
+	int	sa_return;
+	int	sb_return;
+
+	if (!ps)
+		return ;
+	sa_return = swap_top(&ps->a);
+	sb_return = swap_top(&ps->b);
+	if (!sa_return && !sb_return)
+		return ;
+	ps->stats.ss++;
+	if (ps->print_ops)
+		ft_printf("ss\n");
+}
+
+
+========================================
+FILE: ./src/parsing/parse_args.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_args.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 11:48:38 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 11:48:38 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+static int	is_flag(const char *s)
+{
+	if (!s || s[0] != '-' || s[1] != '-')
+		return (0);
+	return (1);
+}
+
+static int	apply_flag(const char *s, t_ps *ps)
+{
+	if (!s || !ps)
+		return (0);
+	if (!ft_strncmp(s, "--simple", 9))
+		ps->strategy = SIMPLE;
+	else if (!ft_strncmp(s, "--medium", 9))
+		ps->strategy = MEDIUM;
+	else if (!ft_strncmp(s, "--complex", 10))
+		ps->strategy = COMPLEX;
+	else if (!ft_strncmp(s, "--adaptive", 11))
+		ps->strategy = ADAPTIVE;
+	else if (!ft_strncmp(s, "--bench", 8))
+		ps->bench = 1;
+	else
+		return (0);
+	return (1);
+}
+
+static int	add_token(const char *tok, t_ps *ps)
+{
+	int		value;
+	t_node	*node;
+
+	if (!tok || !ps)
+		return (0);
+	if (!parse_number(tok, &value))
+		return (0);
+	node = stack_new_node(value);
+	if (!node)
+		return (0);
+	stack_add_bottom(&ps->a, node);
+	return (1);
+}
+
+static int	add_arg(char *arg, t_ps *ps)
+{
+	char	**tokens;
+	int		i;
+
+	if (!arg || !ps)
+		return (0);
+	tokens = ft_split(arg, ' ');
+	if (!tokens)
+		return (0);
+	if (!tokens[0])
+	{
+		free_tokens(tokens);
+		return (0);
+	}
+	i = 0;
+	while (tokens[i])
+	{
+		if (!add_token(tokens[i++], ps))
+		{
+			free_tokens(tokens);
+			return (0);
+		}
+	}
+	free_tokens(tokens);
+	return (1);
+}
+
+int	parse_args(int argc, char **argv, t_ps *ps)
+{
+	int	i;
+
+	if (!argv || !ps || argc <= 1)
+		return (0);
+	i = 1;
+	while (i < argc)
+	{
+		if (is_flag(argv[i]))
+		{
+			if (!apply_flag(argv[i], ps))
+				return (0);
+		}
+		else
+			if (!add_arg(argv[i], ps))
+				return (0);
+		i++;
+	}
+	return (1);
+}
+
+
+========================================
+FILE: ./src/parsing/parse_numbers.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_numbers.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 10:52:43 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 10:52:43 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+int	parse_number(const char *str, int *result)
+{
+	int		i;
+	int		sign;
+	long	n;
+
+	if (!str || !str[0])
+		return (0);
+	i = 0;
+	sign = 1;
+	if (str[i] == '-' || str[i] == '+')
+		if (str[i++] == '-')
+			sign = -sign;
+	n = 0;
+	if (!(str[i] >= '0' && str[i] <= '9'))
+		return (0);
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		n = (n * 10) + (str[i] - '0');
+		if ((n * sign) > INT_MAX || (n * sign) < INT_MIN)
+			return (0);
+		i++;
+	}
+	if (str[i] != '\0')
+		return (0);
+	return ((*result) = n * sign, 1);
+}
+
+
+========================================
+FILE: ./src/parsing/validate_input.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   validate_input.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 11:27:06 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 11:27:06 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+int	validate_duplicates(t_stack *a)
+{
+	t_node	*next_node;
+	t_node	*node;
+
+	if (!a)
+		return (0);
+	node = a->top;
+	while (node)
+	{
+		next_node = node->next;
+		while (next_node)
+		{
+			if (next_node->value == node->value)
+				return (0);
+			next_node = next_node->next;
+		}
+		node = node->next;
+	}
+	return (1);
+}
+
+int	validate_input(t_stack *a)
+{
+	if (!a || !a->top)
+		return (0);
+	return (validate_duplicates(a));
+}
+
+
+========================================
+FILE: ./src/Printf/ft_print.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_print.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/05 11:45:31 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/05 11:45:33 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+void	ft_putchar(char c, int *count)
+{
+	write(1, &c, 1);
+	(*count)++;
+}
+
+void	ft_putnbr(long nb, int *count)
+{
+	long	n;
+	char	*s;
+
+	n = nb;
+	s = "0123456789";
+	if (n < 0)
+	{
+		write(1, "-", 1);
+		n = -n;
+		(*count)++;
+	}
+	if (n >= 10)
+	{
+		ft_putnbr(n / 10, count);
+		n = n % 10;
+	}
+	(*count)++;
+	write(1, &s[n], 1);
+}
+
+void	ft_putstr(char *str, int *count)
+{
+	if (!str)
+	{
+		ft_putstr("(null)", count);
+		return ;
+	}
+	while (*str)
+	{
+		write(1, str, 1);
+		str++;
+		(*count)++;
+	}
+}
+
+void	ft_putnbrhex(unsigned long nb, char *s, int *count)
+{
+	if (nb >= 16)
+	{
+		ft_putnbrhex(nb / 16, s, count);
+		nb = nb % 16;
+	}
+	(*count)++;
+	write(1, &s[nb], 1);
+}
+
+
+========================================
+FILE: ./src/Printf/ft_printf.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 10:23:33 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/10 11:18:40 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "ft_printf.h"
+
+void	ft_putptr(void *ptr, int *count)
+{
+	unsigned long	c_ptr;
+
+	c_ptr = (unsigned long) ptr;
+	if (c_ptr == 0)
+	{
+		ft_putstr("(nil)", count);
+		return ;
+	}
+	ft_putstr("0x", count);
+	ft_putnbrhex(c_ptr, "0123456789abcdef", count);
+}
+
+void	ft_check_print(const char format, va_list *ap, int *count)
+{
+	if (format == 'c')
+		ft_putchar(va_arg(*ap, int), count);
+	else if (format == 's')
+		ft_putstr(va_arg(*ap, char *), count);
+	else if (format == 'p')
+		ft_putptr(va_arg(*ap, void *), count);
+	else if (format == 'd' || format == 'i')
+		ft_putnbr(va_arg(*ap, int), count);
+	else if (format == 'u')
+		ft_putnbr(va_arg(*ap, unsigned int), count);
+	else if (format == 'x')
+		ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789abcdef", count);
+	else if (format == 'X')
+		ft_putnbrhex(va_arg(*ap, unsigned int), "0123456789ABCDEF", count);
+	else if (format == '%')
+		ft_putchar('%', count);
+	else
+	{
+		ft_putchar('%', count);
+		ft_putchar(format, count);
+	}
+}
+
+int	ft_printf(const char *format, ...)
+{
+	va_list	ap;
+	int		count;
+
+	if (!format)
+		return (-1);
+	count = 0;
+	va_start(ap, format);
+	while (*format)
+	{
+		if (*format == '%')
+		{
+			format++;
+			if (!*format)
+			{
+				va_end(ap);
+				return (-1);
+			}
+			ft_check_print(*format, &ap, &count);
+		}
+		else
+			ft_putchar(*format, &count);
+		format++;
+	}
+	va_end(ap);
+	return (count);
+}
+
+
+========================================
+FILE: ./src/Printf/ft_printf.h
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/04 10:24:54 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/10 11:19:25 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef FT_PRINTF_H
+# define FT_PRINTF_H
+
+# include <unistd.h>
+# include <stdarg.h>
+
+int		ft_printf(const char *format, ...);
+void	ft_check_print(const char format, va_list *ap, int *count);
+void	ft_putptr(void *ptr, int *count);
+void	ft_putnbrhex(unsigned long nb, char *s, int *count);
+void	ft_putstr(char *str, int *count);
+void	ft_putnbr(long nb, int *count);
+void	ft_putchar(char c, int *count);
+
+#endif
+
+
+========================================
+FILE: ./src/Printf/Makefile
+========================================
+NAME = libftprintf.a
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = ft_printf.c ft_print.c
+OBJS = $(SRCS:.c=.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
+%.o: %.c ft_printf.h
+	$(CC) $(CFLAGS) -c $< -o $@
+clean:
+	rm -f $(OBJS)
+fclean: clean
+	rm -f $(NAME)
+re: fclean all
+
+.PHONY: all clean fclean re
+.SECONDARY: $(OBJS)
+
+
+========================================
+FILE: ./src/Printf/README.md
+========================================
+*This project has been created as part of the 42 curriculum by sel-kelk.*
+
+# ft_printf
+
+## Description
+
+`ft_printf` re-implements the C function `printf()` as a static library,
+`libftprintf.a`. The goal is to learn how variadic functions work
+(`<stdarg.h>`).
+
+```c
+int	ft_printf(const char *format, ...);
+```
+
+It writes to the standard output with `write()` and returns the number of
+characters printed. Unlike the real `printf`, it does not manage a buffer:
+each character is written directly.
+
+Supported conversions: `%c` `%s` `%p` `%d` `%i` `%u` `%x` `%X` `%%`
+(a `NULL` string prints `(null)` and a `NULL` pointer prints `(nil)`).
+
+## Instructions
+
+```sh
+make          # builds libftprintf.a at the root of the repository
+make clean    # removes the object files
+make fclean   # removes the object files and libftprintf.a
+make re       # fclean, then make
+```
+
+To use it, include `ft_printf.h` and link the library:
+
+```sh
+cc main.c libftprintf.a -o test
+```
+
+## Algorithm and data structures
+
+`ft_printf` makes a single pass over the format string: `va_start`, then
+each character is read in turn. A normal character is written as it is. A
+`%` selects a conversion, and a dispatcher calls the matching printing
+function. At the end, `va_end` is called and the counter is returned.
+
+Choices and why:
+
+- **Dispatcher:** one small function per conversion keeps every function
+  within the Norm limits and makes a new conversion easy to add.
+- **Argument types:** `va_arg` uses the type actually passed after the default
+  argument promotions: `int` for `%c`, `%d`, `%i` (a `char` is promoted to
+  `int`), `unsigned int` for `%u`, `%x`, `%X`, `char *` for `%s` and
+  `void *` for `%p`. The `va_list` is passed by pointer, so the cursor
+  advances in the caller too.
+- **Counter:** an `int` passed by pointer to every printing function, which
+  increments it after each `write`. The returned value is always exact.
+- **Numbers:** a recursive function prints the higher digits first
+  (`n / base`, then `n % base`). A digit string selects the base and the
+  case, so there is no buffer, no allocation and no leak. Signed values are
+  converted to `long` before being negated, so `INT_MIN` works, and `%p`
+  converts the pointer to `unsigned long` so a 64-bit address fits.
+
+## Resources
+
+- `man 3 printf`, `man 3 stdarg`, `man 2 write`, `man 1 ar`
+- cppreference, variadic arguments: https://en.cppreference.com/w/c/variadic
+- The 42 Norm
+
+**Use of AI:** an AI assistant (Claude) was used for learning (variadic
+functions, argument promotions, `va_list` on x86-64).
+
+
+========================================
+FILE: ./src/stack/stack_free.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_free.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 10:36:25 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/30 10:36:25 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+void	stack_clear(t_stack *stack)
+{
+	t_node	*node;
+	t_node	*next;
+
+	if (!stack)
+		return ;
+	node = stack->top;
+	while (node)
+	{
+		next = node->next;
+		free(node);
+		node = next;
+	}
+	stack_init(stack);
+}
+
+void	free_tokens(char **tokens)
+{
+	int	i;
+
+	if (!tokens)
+		return ;
+	i = 0;
+	while (tokens[i])
+	{
+		free(tokens[i]);
+		i++;
+	}
+	free(tokens);
+}
+
+
+========================================
+FILE: ./src/stack/stack_init.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_init.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 12:03:07 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 12:03:07 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+void	stack_init(t_stack *stack)
+{
+	if (!stack)
+		return ;
+	stack->top = NULL;
+	stack->bottom = NULL;
+	stack->size = 0;
+}
+
+void	ps_init(t_ps *ps)
+{
+	if (!ps)
+		return ;
+	stack_init(&ps->a);
+	stack_init(&ps->b);
+	ft_bzero(&ps->stats, sizeof(t_stats));
+	ps->strategy = ADAPTIVE;
+	ps->disorder = 0;
+	ps->bench = 0;
+	ps->print_ops = 1;
+}
+
+t_node	*stack_new_node(int value)
+{
+	t_node	*new_node;
+
+	new_node = malloc(sizeof(t_node));
+	if (!new_node)
+		return (NULL);
+	new_node->value = value;
+	new_node->index = -1;
+	new_node->next = NULL;
+	new_node->prev = NULL;
+	return (new_node);
+}
+
+void	stack_add_top(t_stack *stack, t_node *node)
+{
+	if (!stack || !node)
+		return ;
+	node->prev = NULL;
+	node->next = stack->top;
+	if (stack->top)
+		stack->top->prev = node;
+	else
+		stack->bottom = node;
+	stack->top = node;
+	stack->size += 1;
+}
+
+void	stack_add_bottom(t_stack *stack, t_node *node)
+{
+	if (!stack || !node)
+		return ;
+	node->next = NULL;
+	node->prev = stack->bottom;
+	if (stack->bottom)
+		stack->bottom->next = node;
+	else
+		stack->top = node;
+	stack->bottom = node;
+	stack->size += 1;
+}
+
+
+========================================
+FILE: ./src/stack/stack_utils.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/30 10:13:01 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/30 10:13:01 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+t_node	*stack_remove_top(t_stack *stack)
+{
+	t_node	*top;
+
+	if (!stack || !stack->top)
+		return (NULL);
+	top = stack->top;
+	stack->top = top->next;
+	if (stack->top)
+		stack->top->prev = NULL;
+	else
+		stack->bottom = NULL;
+	top->next = NULL;
+	top->prev = NULL;
+	stack->size -= 1;
+	return (top);
+}
+
+t_node	*stack_remove_bottom(t_stack *stack)
+{
+	t_node	*bottom;
+
+	if (!stack || !stack->bottom)
+		return (NULL);
+	bottom = stack->bottom;
+	stack->bottom = bottom->prev;
+	if (stack->bottom)
+		stack->bottom->next = NULL;
+	else
+		stack->top = NULL;
+	bottom->next = NULL;
+	bottom->prev = NULL;
+	stack->size -= 1;
+	return (bottom);
+}
+
+t_node	*stack_get_at(t_stack *stack, int position)
+{
+	t_node	*node;
+	int		i;
+
+	if (!stack || position < 0 || position >= stack->size)
+		return (NULL);
+	node = stack->top;
+	i = 0;
+	while (i < position)
+	{
+		node = node->next;
+		i++;
+	}
+	return (node);
+}
+
+
+========================================
+FILE: ./src/utils/error.c
+========================================
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   error.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/29 10:46:42 by sel-kelk          #+#    #+#             */
+/*   Updated: 2026/11/29 10:46:42 by sel-kelk         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../include/push_swap.h"
+
+void	print_error(void)
+{
+	write(2, "Error\n", 6);
+}
+
+void	error_cleanup(t_ps *ps)
+{
+	if (ps)
+	{
+		stack_clear(&ps->a);
+		stack_clear(&ps->b);
+	}
+	print_error();
+}
+
