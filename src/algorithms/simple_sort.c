@@ -27,7 +27,7 @@ void simple_sort(t_ps *ps)
 		min_pos = 0;
 		pos = 0;
 		while (current->next)
-		{
+		{ 
 			if (current->index < min->index)
 			{
 				min = current;
