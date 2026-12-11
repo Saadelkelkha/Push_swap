@@ -27,7 +27,7 @@ void simple_sort(t_ps *ps)
 		min_pos = 0;
 		pos = 0;
 		while (current->next)
-		{ 
+		{
 			if (current->index < min->index)
 			{
 				min = current;
@@ -56,6 +56,7 @@ void simple_sort(t_ps *ps)
 int main(int argc, char **argv)
 {
 	t_ps *ps;
+	t_node	*current;
 
 	ps = malloc(sizeof(t_ps));
 	if (!ps)

@@ -25,89 +25,121 @@ static int	find_nbr_grp(int size)
 	return (i);
 }
 
-static int get_nearset_pos(int nbr_grp, int i, t_ps ps)
+static int get_nearset_pos(int nbr_grp, t_ps ps)
 {
-	int	index;
-	int	pos;
+	int		pos;
+	t_node	*current;
+	int		left_pos;
 
-	index = 0;
-	while (current)
+	current = ps.a.top;
+	pos = 0;
+	while (current && current->index >= nbr_grp)
 	{
-		if (current->index < min->index)
-		{
-			min = current;
-			nearrest = pos;
-		}
 		pos++;
 		current = current->next;
 	}
-	while ()
+	left_pos = pos;
+	current = ps.a.bottom;
+	pos = ps.a.size - 1;
+	while (current && current->index >= nbr_grp)
+	{
+		pos--;
+		current = current->prev;
+	}
+	if ((ps.a.size - (pos + 1) + 1) > left_pos)
+		pos = left_pos;
+	else
+		pos = ps.a.size - (pos + 1) + 1;
+	return (pos);
 }
 
 void medium_sort(t_ps *ps)
 {
 	t_node	*current;
-	t_node	*min;
-	int		nearrest;
-	int		size;
+	t_node	*max;
+	int		nearest;
+	int		rra_to_top;
+	int		rrb_to_top;
 	int		pos;
-	float	nbr_group;
-	int		min_pos;
+	int	nbr_group;
+	int		max_pos;
 	int		i;
-	int n;
+	int		j; //temp
+	int		n;
 
 	nbr_group = find_nbr_grp(ps->a.size);
-	i = 0;
 	coordinate_compression(&ps->a);
+	j = 0;
 	while (ps->a.size > 0)
 	{
-		while (i < nbr_group && i < ps->a.size)
+		i = 0;
+		if (j < 10)
+			printf("\n|nbr_group = %d, i = %d, size = %d|\n", nbr_group, i, ps->a.size);
+		j++;
+		if (j == 10)
+			break;
+		while (i < nbr_group && nbr_group - i <= ps->a.size)
 		{
-			while (current)
+			printf(" stack not empty\n");
+			nearest = get_nearset_pos(nbr_group, *ps);
+			printf("i : %d\n", i);
+			if(nearest > ps->a.size / 2)
 			{
-				if (current->index < min->index)
-				{
-					min = current;
-					nearrest = pos;
-				}
-				pos++;
-				current = current->next;
-			}
-			while (current)
+				printf("right \n");
+				rra_to_top = ps->a.size - nearest;
+				while (rra_to_top-- > 0)
+					op_rra(ps);
+				op_pb(ps);
+			}else
 			{
-				if (current->index < ps->a.size / 2)
-				{
-					nearrest = pos;
-				}else if (current->index >= ps->a.size)
-				{
-
-				}
-				pos++;
-				current = current->next;
+				printf("left \n");
+				while (nearest-- > 0)
+					op_ra(ps);
+				op_pb(ps);
 			}
 			i++;
 		}
-		nbr_group += n;
-		current = ps->a.top;
-		min = current;
-		min_pos = 0;
-		pos = 0;
-		if(min_pos > ps->a.size / 2)
+	}
+	current = ps->b.top;
+	while (current)
+	{
+		printf("%d, ", current->value);
+		current = current->next;
+	}
+	current = ps->b.top;
+	while (ps->b.size)
+	{
+		while (current)
 		{
-			size = ps->a.size - min_pos;
-			while (size-- > 0)
-				op_rra(ps);
-			op_pb(ps);
+			if (current->index > max->index)
+			{
+				max = current;
+				max_pos = pos;
+			}
+			pos++;
+			current = current->next;
+		}
+		if(max_pos > ps->b.size / 2)
+		{
+			rrb_to_top = ps->b.size - max_pos;
+			while (rrb_to_top-- > 0)
+				op_rrb(ps);
+			op_pa(ps);
 		}else
 		{
-			while (min_pos-- > 0)
-				op_ra(ps);
-			op_pb(ps);
+			while (max_pos-- > 0)
+				op_rb(ps);
+			op_pa(ps);
 		}
-		op_pb(ps);
-	}
-	while (ps->b.size > 0)
 		op_pa(ps);
+	}
+	current = ps->a.top;
+	printf("\n");
+	while (current)
+	{
+		printf("%d, ", current->value);
+		current = current->next;
+	}
 }
 
 // int	main()
@@ -115,3 +147,16 @@ void medium_sort(t_ps *ps)
 // 	printf("%d", find_nbr_grp(24));
 // 	return (0);
 // }
+
+int	main (int argc, char **argv)
+{
+	t_ps *ps;
+
+	ps = malloc(sizeof(t_ps));
+	if (!ps)
+		return (1);
+	ps_init(ps);
+	parse_args(argc, argv, ps);
+	medium_sort(ps);
+	return (0);
+}
