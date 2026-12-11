@@ -13,4 +13,5 @@
 
 void adaptive_sort(t_ps *ps)
 {
+	fdjhwqjydmgaduyoi1
 }
