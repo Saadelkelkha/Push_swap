@@ -35,21 +35,24 @@ static int get_nearset_pos(int nbr_grp, t_ps ps)
 	pos = 0;
 	while (current && current->index >= nbr_grp)
 	{
+		printf("current_index: %d\n", current->index);
 		pos++;
 		current = current->next;
 	}
 	left_pos = pos;
+	printf("Left_pos: %d\n", left_pos);
 	current = ps.a.bottom;
 	pos = ps.a.size - 1;
 	while (current && current->index >= nbr_grp)
 	{
+		printf("current_index: %d\n", current->index);
 		pos--;
 		current = current->prev;
 	}
+	printf("Right_pos: %d\n", pos);
 	if ((ps.a.size - (pos + 1) + 1) > left_pos)
 		pos = left_pos;
-	else
-		pos = ps.a.size - (pos + 1) + 1;
+	printf("pos: %d\n", pos);
 	return (pos);
 }
 
@@ -83,6 +86,7 @@ void medium_sort(t_ps *ps)
 			printf(" stack not empty\n");
 			nearest = get_nearset_pos(nbr_group, *ps);
 			printf("i : %d\n", i);
+			printf("nearest : %d\n", nearest);
 			if(nearest > ps->a.size / 2)
 			{
 				printf("right \n");
