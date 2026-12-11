@@ -26,7 +26,7 @@ void simple_sort(t_ps *ps)
 		min = current;
 		min_pos = 0;
 		pos = 0;
-		while (current->next)
+		while (current)
 		{
 			if (current->index < min->index)
 			{
@@ -36,6 +36,7 @@ void simple_sort(t_ps *ps)
 			pos++;
 			current = current->next;
 		}
+		// printf("%dwiwi%d", min_pos, ps->a.size);
 		if(min_pos > ps->a.size / 2)
 		{
 			size = ps->a.size - min_pos;
@@ -48,7 +49,6 @@ void simple_sort(t_ps *ps)
 				op_ra(ps);
 			op_pb(ps);
 		}
-		op_pb(ps);
 	}
 	while (ps->b.size > 0)
 		op_pa(ps);
@@ -56,7 +56,7 @@ void simple_sort(t_ps *ps)
 int main(int argc, char **argv)
 {
 	t_ps *ps;
-	t_node	*current;
+	t_node *current;
 
 	ps = malloc(sizeof(t_ps));
 	if (!ps)
@@ -64,5 +64,12 @@ int main(int argc, char **argv)
 	ps_init(ps);
 	parse_args(argc, argv, ps);
 	simple_sort(ps);
+	current = ps->a.top;
+	printf("\n");
+	while (current)
+	{
+		printf("%d, ", current->value);
+		current = current->next;
+	}
 	return (0);
 }

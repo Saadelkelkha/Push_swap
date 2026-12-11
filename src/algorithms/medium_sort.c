@@ -35,24 +35,19 @@ static int get_nearset_pos(int nbr_grp, t_ps ps)
 	pos = 0;
 	while (current && current->index >= nbr_grp)
 	{
-		printf("current_index: %d\n", current->index);
 		pos++;
 		current = current->next;
 	}
 	left_pos = pos;
-	printf("Left_pos: %d\n", left_pos);
 	current = ps.a.bottom;
 	pos = ps.a.size - 1;
 	while (current && current->index >= nbr_grp)
 	{
-		printf("current_index: %d\n", current->index);
 		pos--;
 		current = current->prev;
 	}
-	printf("Right_pos: %d\n", pos);
 	if ((ps.a.size - (pos + 1) + 1) > left_pos)
 		pos = left_pos;
-	printf("pos: %d\n", pos);
 	return (pos);
 }
 
@@ -64,39 +59,26 @@ void medium_sort(t_ps *ps)
 	int		rra_to_top;
 	int		rrb_to_top;
 	int		pos;
-	int	nbr_group;
+	int		nbr_group;
 	int		max_pos;
 	int		i;
-	int		j; //temp
-	int		n;
 
 	nbr_group = find_nbr_grp(ps->a.size);
 	coordinate_compression(&ps->a);
-	j = 0;
 	while (ps->a.size > 0)
 	{
 		i = 0;
-		if (j < 10)
-			printf("\n|nbr_group = %d, i = %d, size = %d|\n", nbr_group, i, ps->a.size);
-		j++;
-		if (j == 10)
-			break;
 		while (i < nbr_group && nbr_group - i <= ps->a.size)
 		{
-			printf(" stack not empty\n");
 			nearest = get_nearset_pos(nbr_group, *ps);
-			printf("i : %d\n", i);
-			printf("nearest : %d\n", nearest);
 			if(nearest > ps->a.size / 2)
 			{
-				printf("right \n");
 				rra_to_top = ps->a.size - nearest;
 				while (rra_to_top-- > 0)
 					op_rra(ps);
 				op_pb(ps);
 			}else
 			{
-				printf("left \n");
 				while (nearest-- > 0)
 					op_ra(ps);
 				op_pb(ps);
@@ -104,15 +86,28 @@ void medium_sort(t_ps *ps)
 			i++;
 		}
 	}
-	current = ps->b.top;
-	while (current)
-	{
-		printf("%d, ", current->value);
-		current = current->next;
-	}
-	current = ps->b.top;
 	while (ps->b.size)
 	{
+		// printf("###############STACK B\n");
+		// current = ps->b.top;
+		// while (current)
+		// {
+		// 	printf("%d, ", current->value);
+		// 	current = current->next;
+		// }
+		// printf("\n");
+		// current = ps->a.top;
+		// printf("###############STACK A\n");
+		// while (current)
+		// {
+		// 	printf("%d, ", current->value);
+		// 	current = current->next;
+		// }
+		// printf("\n");
+		current = ps->b.top;
+		max = current;
+		max_pos = 0;
+		pos = 0;
 		while (current)
 		{
 			if (current->index > max->index)
@@ -120,13 +115,15 @@ void medium_sort(t_ps *ps)
 				max = current;
 				max_pos = pos;
 			}
+			// printf("pos : %d, max :%d\n", pos, max->value);
 			pos++;
 			current = current->next;
 		}
+		// printf("max_pos : %d, max :%d\n", max_pos, max->value);
 		if(max_pos > ps->b.size / 2)
 		{
-			rrb_to_top = ps->b.size - max_pos;
-			while (rrb_to_top-- > 0)
+			rra_to_top = ps->b.size - max_pos;
+			while (rra_to_top-- > 0)
 				op_rrb(ps);
 			op_pa(ps);
 		}else
@@ -135,7 +132,6 @@ void medium_sort(t_ps *ps)
 				op_rb(ps);
 			op_pa(ps);
 		}
-		op_pa(ps);
 	}
 	current = ps->a.top;
 	printf("\n");
