@@ -56,6 +56,7 @@ void simple_sort(t_ps *ps)
 int main(int argc, char **argv)
 {
 	t_ps *ps;
+	t_node *current;
 
 	ps = malloc(sizeof(t_ps));
 	if (!ps)
@@ -63,5 +64,12 @@ int main(int argc, char **argv)
 	ps_init(ps);
 	parse_args(argc, argv, ps);
 	simple_sort(ps);
+	current = ps->a.top;
+	printf("\n");
+	while (current)
+	{
+		printf("%d, ", current->value);
+		current = current->next;
+	}
 	return (0);
 }
