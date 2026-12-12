@@ -6,7 +6,7 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:10:58 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/27 10:17:18 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:22:06 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,72 +16,72 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h> /* INT_MAX W INT_MIN */
-#include "../src/Printf/ft_printf.h"
-#include "../include/push_swap.h"
-#include "../src/Libft/libft.h"
+# include "../src/Printf/ft_printf.h"
+# include "../include/push_swap.h"
+# include "../src/Libft/libft.h"
 
 /* Node */
 typedef struct s_node
 {
-    int				value;
-    int				index;
-    struct s_node	*next;
-    struct s_node	*prev;
-}   t_node;
+	int				value;
+	int				index;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
 
 /* Stack */
 typedef struct s_stack
 {
-    t_node	*top;
+	t_node	*top;
 	t_node	*bottom;  /* NEW */
-    int		size;
-}   t_stack;
+	int		size;
+}	t_stack;
 
 /* Statistics */
 typedef struct s_stats
 {
-    int sa;
-    int sb;
-    int ss;
-    int pa;
-    int pb;
-    int ra;
-    int rb;
-    int rr;
-    int rra;
-    int rrb;
-    int rrr;
-}   t_stats;
+	int sa;
+	int sb;
+	int ss;
+	int pa;
+	int pb;
+	int ra;
+	int rb;
+	int rr;
+	int rra;
+	int rrb;
+	int rrr;
+}	t_stats;
 
 /* Strategies */
 typedef enum e_strategy
 {
-    SIMPLE,
-    MEDIUM,
-    COMPLEX,
-    ADAPTIVE
-}   t_strategy;
+	SIMPLE,
+	MEDIUM,
+	COMPLEX,
+	ADAPTIVE
+}	t_strategy;
 
 /* Main Context */
 typedef struct s_ps
 {
-    t_stack		a;
-    t_stack		b;
-    t_stats		stats;
-    t_strategy	strategy;
-    double		disorder;
-    int			bench;
-    int			print_ops;
-}   t_ps;
+	t_stack		a;
+	t_stack		b;
+	t_stats		stats;
+	t_strategy	strategy;
+	double		disorder;
+	int			bench;
+	int			print_ops;
+}	t_ps;
 
 /* Parsing */
-int     parse_args(int argc, char **argv, t_ps *ps);
-int     parse_number(const char *str, int *result);
-int     validate_duplicates(t_stack *a);
-int     validate_input(t_stack *a);
+int	parse_args(int argc, char **argv, t_ps *ps);
+int	parse_number(const char *str, int *result);
+int	validate_duplicates(t_stack *a);
+int	validate_input(t_stack *a);
 
 /* utils */
-void    print_error(void);
+void	print_error(void);
 void	error_cleanup(t_ps *ps);                              /* NEW */
 
 /* Stack */
