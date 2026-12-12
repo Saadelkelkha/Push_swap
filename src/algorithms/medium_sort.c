@@ -3,13 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-05 11:56:14 by asoufi            #+#    #+#             */
-/*   Updated: 2026-12-05 11:56:14 by asoufi           ###   ########.fr       */
+/*   Created: 2026/12/05 11:56:14 by asoufi            #+#    #+#             */
+/*   Updated: 2026/12/12 09:51:25 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "../../include/push_swap.h"
+
 
 static int	find_nbr_grp(int size)
 {
@@ -99,7 +99,7 @@ void medium_sort(t_ps *ps)
 			current = current->next;
 		}
 		rra_to_top = ps->b.size - max_pos;
-		if(max_pos > ps->b.size / 2)
+		if (max_pos > ps->b.size / 2)
 			while (rra_to_top-- > 0)
 				op_rrb(ps);
 		else

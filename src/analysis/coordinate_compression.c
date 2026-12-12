@@ -3,12 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   coordinate_compression.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-05 11:53:53 by asoufi            #+#    #+#             */
-/*   Updated: 2026-12-05 11:53:53 by asoufi           ###   ########.fr       */
+/*   Created: 2026/12/05 11:53:53 by asoufi            #+#    #+#             */
+/*   Updated: 2026/12/12 13:25:33 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "../../include/push_swap.h"
 
 void coordinate_compression(t_stack *a)
@@ -21,7 +22,7 @@ void coordinate_compression(t_stack *a)
 		return ;
 	count = 0;
 	current = a->top;
-	while(current)
+	while (current)
 	{
 		runner = a->top;
 		count = 0;

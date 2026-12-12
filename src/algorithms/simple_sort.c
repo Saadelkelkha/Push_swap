@@ -3,13 +3,13 @@
 /*                                                        :::      ::::::::   */
 /*   simple_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-05 11:56:20 by asoufi            #+#    #+#             */
-/*   Updated: 2026-12-05 11:56:20 by asoufi           ###   ########.fr       */
+/*   Created: 2026/12/05 11:56:20 by asoufi            #+#    #+#             */
+/*   Updated: 2026/12/12 09:17:44 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "../../include/push_swap.h"
+
 
 void simple_sort(t_ps *ps)
 {
@@ -36,14 +36,14 @@ void simple_sort(t_ps *ps)
 			pos++;
 			current = current->next;
 		}
-		// printf("%dwiwi%d", min_pos, ps->a.size);
-		if(min_pos > ps->a.size / 2)
+		if (min_pos > ps->a.size / 2)
 		{
 			size = ps->a.size - min_pos;
 			while (size-- > 0)
 				op_rra(ps);
 			op_pb(ps);
-		}else
+		}
+		else
 		{
 			while (min_pos-- > 0)
 				op_ra(ps);
