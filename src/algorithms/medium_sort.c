@@ -51,20 +51,13 @@ static int get_nearset_pos(int nbr_grp, t_ps ps)
 	return (pos);
 }
 
-void medium_sort(t_ps *ps)
+static void	push_groups_to_b(t_ps *ps, int nbr_group)
 {
-	t_node	*current;
-	t_node	*max;
-	int		nearest;
-	int		rra_to_top;
-	int		rrb_to_top;
-	int		pos;
-	int		nbr_group;
-	int		max_pos;
-	int		i;
+	int	i;
+	int	nearest;
+	int	rra_to_top;
 
-	nbr_group = find_nbr_grp(ps->a.size);
-	coordinate_compression(&ps->a);
+	i = 0;
 	while (ps->a.size > 0)
 	{
 		i = 0;
@@ -82,25 +75,22 @@ void medium_sort(t_ps *ps)
 			i++;
 		}
 	}
+}
+
+static void	push_all_to_a(t_ps *ps, int nbr_group)
+{
+	t_node	*current;
+	t_node	*max;
+	int		rrb_to_top;
+	int		pos;
+	int		max_pos;
+
 	while (ps->b.size)
 	{
-		current = ps->b.top;
-		max = current;
-		max_pos = 0;
-		pos = 0;
-		while (current)
-		{
-			if (current->index > max->index)
-			{
-				max = current;
-				max_pos = pos;
-			}
-			pos++;
-			current = current->next;
-		}
-		rra_to_top = ps->b.size - max_pos;
+		max_pos = found_max_or_min(ps->b, 1);
+		rrb_to_top = ps->b.size - max_pos;
 		if(max_pos > ps->b.size / 2)
-			while (rra_to_top-- > 0)
+			while (rrb_to_top-- > 0)
 				op_rrb(ps);
 		else
 			while (max_pos-- > 0)
@@ -109,15 +99,24 @@ void medium_sort(t_ps *ps)
 	}
 }
 
-// int	main()
-// {
-// 	printf("%d", find_nbr_grp(24));
-// 	return (0);
-// }
+void medium_sort(t_ps *ps)
+{
+	t_node	*current;
+	int		rrb_to_top;
+	int		pos;
+	int		nbr_group;
+	int		max_pos;
+
+	nbr_group = find_nbr_grp(ps->a.size);
+	coordinate_compression(&ps->a);
+	push_groups_to_b(ps, nbr_group);
+	push_all_to_a(ps, nbr_group);
+}
 
 int	main (int argc, char **argv)
 {
 	t_ps *ps;
+	t_node *current;
 
 	ps = malloc(sizeof(t_ps));
 	if (!ps)
@@ -125,5 +124,14 @@ int	main (int argc, char **argv)
 	ps_init(ps);
 	parse_args(argc, argv, ps);
 	medium_sort(ps);
+
+		current = ps->a.top;
+		printf("###############STACK A\n");
+		while (current)
+		{
+			printf("%d, ", current->value);
+			current = current->next;
+		}
+		printf("\n");
 	return (0);
 }

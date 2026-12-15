@@ -11,7 +11,25 @@
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
 
-void adaptive_sort(t_ps *ps)
+void	adaptive_sort(t_ps *ps)
 {
-	fdjhwqjydmgaduyoi1
+	double	disorder;
+
+	disorder = calculate_disorder(&ps->a);
+	ps->disorder = disorder;
+	if (disorder < 0.2)
+	{
+		ps->strategy = SIMPLE;
+		simple_sort(ps);
+	}
+	else if (disorder < 0.5)
+	{
+		ps->strategy = MEDIUM;
+		medium_sort(ps);
+	}
+	else
+	{
+		ps->strategy = COMPLEX;
+		complex_sort(ps);
+	}
 }

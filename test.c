@@ -13,4 +13,4 @@
 			printf("%d, ", current->value);
 			current = current->next;
 		}
-		printf("\n");
+
