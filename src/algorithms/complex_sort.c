@@ -22,7 +22,7 @@ static int bit_count(int stack_size)
 	while (i < 8)
 	{
 		if ((stack_size >> i) & 1)
-		count = i + 1;
+			count = i + 1;
 		i++;
 	}
 	return (count);
@@ -30,7 +30,7 @@ static int bit_count(int stack_size)
 
 static void push_or_rotate(t_ps *ps, t_node *current, int i)
 {
-	if (((current->index >> i) & 1) == 0)
+	if (((current->index >> i) & 1 == 0))
 		op_pb(ps);
 	else
 		op_ra(ps);
@@ -50,10 +50,10 @@ void complex_sort(t_ps *ps)
 	stack_size = ps->a.size;
 	coordinate_compression(&ps->a);
 	bit_size = bit_count(stack_size);
-	while (i < bit_count(argc - 1))
+	while (i < bit_count(stack_size))
 	{
 		j = 0;
-		while (j < argc - 1)
+		while (j < stack_size)
 		{
 			current = ps->a.top;
 			push_or_rotate(ps, current, i);
