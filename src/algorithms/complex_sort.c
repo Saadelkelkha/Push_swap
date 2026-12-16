@@ -6,7 +6,7 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:55:53 by asoufi            #+#    #+#             */
-/*   Updated: 2026/12/12 16:45:47 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/14 11:15:14 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,28 @@ void	complex_sort(t_ps *ps)
 			op_pa(ps);
 		i++;
 	}
+}
+
+#include <stdio.h>
+int	main (int argc, char **argv)
+{
+	t_ps *ps;
+	t_node *current;
+
+	ps = malloc(sizeof(t_ps));
+	if (!ps)
+		return (1);
+	ps_init(ps);
+	parse_args(argc, argv, ps);
+	complex_sort(ps);
+	current = ps->a.top;
+	printf("###############STACK A\n");
+	while (current)
+	{
+		printf("%d, ", current->value);
+		current = current->next;
+	}
+	printf("\n");
+	printf("banch : %d", ps->stats.pa + ps->stats.pb + ps->stats.sa+ ps->stats.sb+ ps->stats.ss+ ps->stats.ra+ ps->stats.rb+ ps->stats.rr + ps->stats.rra+ ps->stats.rrb+ ps->stats.rrr);
+	return (0);
 }
