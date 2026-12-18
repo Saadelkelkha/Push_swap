@@ -120,8 +120,8 @@ double  calculate_disorder(t_stack *a);
 void    coordinate_compression(t_stack *a);
 
 /* Utilities */
-int     is_sorted(t_stack *stack);
-int	found_max_or_min(t_stack stack, int min_or_max); // min = 0 | max = 1
+int	is_sorted(t_stack *stack);
+int	found_min_or_max(t_stack *stack, int min_or_max); // min = 0 | max = 1
 
 /* Benchmark */
 void    reset_stats(t_stats *stats);

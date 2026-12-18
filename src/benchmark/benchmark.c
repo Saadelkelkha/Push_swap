@@ -26,10 +26,12 @@ static void	print_disorder(double disorder)
 	int	integer_part;
 	int	decimal_part;
 
-	disorder = disorder * 100;
-	integer_part = (int)disorder;
-	decimal_part = (int)((disorder - integer_part) * 100);
-	ft_dprintf(2, "[bench] Disorder: %d.", integer_part);
+	integer_part = (int)disorder;// 10.01
+	decimal_part = (disorder * 100 + 0.0000001) - (integer_part * 100);
+	ft_dprintf(2, "[bench] Disorder: ");
+	if (integer_part < 10)
+		ft_dprintf(2, "0");
+	ft_dprintf(2, "%d.", integer_part);
 	if (decimal_part < 10)
 		ft_dprintf(2, "0");
 	ft_dprintf(2, "%d%%\n", decimal_part);

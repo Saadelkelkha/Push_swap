@@ -12,6 +12,22 @@
 
 #include "../../include/push_swap.h"
 
+int	is_sorted(t_stack *stack)
+{
+	t_node	*curr;
+
+	if (!stack || !stack->top)
+		return (1);
+	curr = stack->top;
+	while (curr->next)
+	{
+		if (curr->value > curr->next->value)
+			return (0);
+		curr = curr->next;
+	}
+	return (1);
+}
+
 t_node	*stack_remove_top(t_stack *stack)
 {
 	t_node	*top;

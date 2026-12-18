@@ -12,29 +12,37 @@
 
 #include "push_swap.h"
 
-static char	*ft_reserve_insert_to_stack(int argc, char **argv, int **a, int **b)
+static void	run_sort(t_ps *ps)
 {
-	int	i;
-
-	*a = malloc(sizeof(int) * (argc - 1));
-	if (!(*a))
-		return (NULL);
-	*b = malloc(sizeof(int) * (argc - 1));
-	if (!(*b))
-		return (free(*a), NULL);
-	i = 1;
-	while(i < argc - 1)
-		(*a)[i] = argv[i++];
+	if (ps->strategy == SIMPLE)
+		simple_sort(ps);
+	else if (ps->strategy == MEDIUM)
+		medium_sort(ps);
+	else if (ps->strategy == COMPLEX)
+		complex_sort(ps);
+	else
+		adaptive_sort(ps);
 }
 
 int	main(int argc, char **argv)
 {
-	int	*a;
-	int	*b;
+	t_ps	ps;
 
 	if (argc == 1)
 		return (0);
-	if(ft_reserve_insert_to_stack(argc, argv, &a, &b))
-		return (NULL);
-	
+	ps_init(&ps);
+	if (!parse_args(argc, argv, &ps) || !validate\_input(&amp;ps.a))
+	{
+		print_error();
+		error_cleanup(&ps);
+		return (1);
+	}
+	ps.disorder = calculate_disorder(&ps.a);
+	coordinate_compression(&ps.a);
+	if (!is_sorted(&ps.a))
+		run_sort(&ps);
+	if (ps.bench)
+		print_benchmark(&ps);
+	error_cleanup(&ps);
+	return (0);
 }

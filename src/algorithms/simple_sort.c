@@ -11,14 +11,16 @@
 /* ************************************************************************** */
 #include "../../include/push_swap.h"
 
-int	found_min_or_max(t_stack stack, int min_or_max)
+int	found_min_or_max(t_stack *stack, int min_or_max)
 {
 	t_node	*current;
 	t_node	*value;
 	int		value_pos;
 	int		pos;
 
-	current = stack.top;
+	if (!stack || !stack->top)
+		return (0);
+	current = stack->top;
 	value = current;
 	value_pos = 0;
 	pos = 0;
@@ -62,30 +64,9 @@ void simple_sort(t_ps *ps)
 	coordinate_compression(&ps->a);
 	while (ps->a.size > 0)
 	{
-		min_pos = found_min_or_max(ps->a, 0);
+		min_pos = found_min_or_max(&ps->a, 0);
 		found_pos_and_push(ps, min_pos);
 	}
 	while (ps->b.size > 0)
 		op_pa(ps);
-}
-
-int main(int argc, char **argv)
-{
-	t_ps *ps;
-	t_node *current;
-
-	ps = malloc(sizeof(t_ps));
-	if (!ps)
-		return (1);
-	ps_init(ps);
-	parse_args(argc, argv, ps);
-	simple_sort(ps);
-	current = ps->a.top;
-	printf("\n");
-	while (current)
-	{
-		printf("%d, ", current->value);
-		current = current->next;
-	}
-	return (0);
 }
