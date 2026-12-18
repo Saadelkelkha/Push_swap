@@ -77,7 +77,7 @@ static void	push_groups_to_b(t_ps *ps, int nbr_group)
 	}
 }
 
-static void	push_all_to_a(t_ps *ps, int nbr_group)
+static void	push_all_to_a(t_ps *ps)
 {
 	int		rrb_to_top;
 	int		max_pos;
@@ -103,5 +103,5 @@ void medium_sort(t_ps *ps)
 	nbr_group = find_nbr_grp(ps->a.size);
 	coordinate_compression(&ps->a);
 	push_groups_to_b(ps, nbr_group);
-	push_all_to_a(ps, nbr_group);
+	push_all_to_a(ps);
 }

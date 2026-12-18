@@ -1,0 +1,25 @@
+➜  Push_swap git:(algorithms-benchmark) ✗ make
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c push_swap.c -o push_swap.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/parsing/parse_args.c -o src/parsing/parse_args.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/parsing/validate_input.c -o src/parsing/validate_input.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/algorithms/adaptive_sort.c -o src/algorithms/adaptive_sort.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/algorithms/complex_sort.c -o src/algorithms/complex_sort.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/algorithms/medium_sort.c -o src/algorithms/medium_sort.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/algorithms/simple_sort.c -o src/algorithms/simple_sort.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/analysis/coordinate_compression.c -o src/analysis/coordinate_compression.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/analysis/disorder.c -o src/analysis/disorder.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/operations/push.c -o src/operations/push.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/operations/reverse_rotate.c -o src/operations/reverse_rotate.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/operations/rotate.c -o src/operations/rotate.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/operations/swap.c -o src/operations/swap.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/stack/stack_init.c -o src/stack/stack_init.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/stack/stack_free.c -o src/stack/stack_free.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/stack/stack_utils.c -o src/stack/stack_utils.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/utils/error.c -o src/utils/error.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf -MMD -MP -c src/benchmark/benchmark.c -o src/benchmark/benchmark.o
+cc -Wall -Wextra -Werror -Iinclude -Isrc/Libft -Isrc/DPrintf push_swap.o src/parsing/parse_args.o src/parsing/validate_input.o src/algorithms/adaptive_sort.o src/algorithms/complex_sort.o src/algorithms/medium_sort.o src/algorithms/simple_sort.o src/analysis/coordinate_compression.o src/analysis/disorder.o src/operations/push.o src/operations/reverse_rotate.o src/operations/rotate.o src/operations/swap.o src/stack/stack_init.o src/stack/stack_free.o src/stack/stack_utils.o src/utils/error.o src/benchmark/benchmark.o src/Libft/libft.a src/DPrintf/libftdprintf.a -o push_swap
+/usr/bin/ld: src/parsing/parse_args.o: in function `add_token':
+parse_args.c:(.text+0x3db): undefined reference to `parse_number'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+make: *** [Makefile:41: push_swap] Error 1
+➜  Push_swap git:(algorithms-benchmark) ✗ 

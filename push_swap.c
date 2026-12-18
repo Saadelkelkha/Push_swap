@@ -31,9 +31,8 @@ int	main(int argc, char **argv)
 	if (argc == 1)
 		return (0);
 	ps_init(&ps);
-	if (!parse_args(argc, argv, &ps) || !validate\_input(&amp;ps.a))
+	if (!parse_args(argc, argv, &ps) || !validate_input(&ps.a))
 	{
-		print_error();
 		error_cleanup(&ps);
 		return (1);
 	}
@@ -43,6 +42,7 @@ int	main(int argc, char **argv)
 		run_sort(&ps);
 	if (ps.bench)
 		print_benchmark(&ps);
-	error_cleanup(&ps);
+	stack_clear(&ps.a);
+	stack_clear(&ps.b);
 	return (0);
 }
