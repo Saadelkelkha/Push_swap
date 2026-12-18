@@ -67,8 +67,6 @@ void	complex_sort(t_ps *ps)
 {
 	int		nb_bits;
 	int		i;
-	t_node	*current;
-	t_node	*next;
 
 	coordinate_compression(&ps->a);
 	i = 1;
@@ -80,4 +78,28 @@ void	complex_sort(t_ps *ps)
 			op_pa(ps);
 		i++;
 	}
+}
+
+#include <stdio.h>
+int	main (int argc, char **argv)
+{
+	t_ps *ps;
+	// t_node *current;
+
+	ps = malloc(sizeof(t_ps));
+	if (!ps)
+		return (1);
+	ps_init(ps);
+	parse_args(argc, argv, ps);
+	complex_sort(ps);
+	// current = ps->a.top;
+	// printf("###############STACK A\n");
+	// while (current)
+	// {
+	// 	printf("%d, ", current->value);
+	// 	current = current->next;
+	// }
+	// printf("\n");
+	// printf("banch : %d\n", ps->stats.pa + ps->stats.pb + ps->stats.sa+ ps->stats.sb+ ps->stats.ss+ ps->stats.ra+ ps->stats.rb+ ps->stats.rr + ps->stats.rra+ ps->stats.rrb+ ps->stats.rrr);
+	return (0);
 }

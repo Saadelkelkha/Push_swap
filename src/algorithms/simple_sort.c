@@ -10,6 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../../include/push_swap.h"
 
 void simple_sort(t_ps *ps)
 {
@@ -56,7 +57,7 @@ void simple_sort(t_ps *ps)
 int main(int argc, char **argv)
 {
 	t_ps *ps;
-	t_node *current;
+	// t_node *current;
 
 	ps = malloc(sizeof(t_ps));
 	if (!ps)
@@ -64,12 +65,14 @@ int main(int argc, char **argv)
 	ps_init(ps);
 	parse_args(argc, argv, ps);
 	simple_sort(ps);
-	current = ps->a.top;
-	printf("\n");
-	while (current)
-	{
-		printf("%d, ", current->value);
-		current = current->next;
-	}
+	// current = ps->a.top;
+	// printf("###############STACK A\n");
+	// while (current)
+	// {
+	// 	printf("%d, ", current->value);
+	// 	current = current->next;
+	// }
+	// printf("\n");
+	// printf("banch : %d\n", ps->stats.pa + ps->stats.pb + ps->stats.sa+ ps->stats.sb+ ps->stats.ss+ ps->stats.ra+ ps->stats.rb+ ps->stats.rr + ps->stats.rra+ ps->stats.rrb+ ps->stats.rrr);
 	return (0);
 }

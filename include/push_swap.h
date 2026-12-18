@@ -16,7 +16,6 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h> /* INT_MAX W INT_MIN */
-# include "../src/DPrintf/ft_dprintf.h"
 # include "../src/Printf/ft_printf.h"
 # include "../include/push_swap.h"
 # include "../src/Libft/libft.h"
