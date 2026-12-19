@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   disorder.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asoufi <asoufi@student.42.fr>              #+#  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026-12-05 11:51:05 by asoufi            #+#    #+#             */
-/*   Updated: 2026-12-05 11:51:05 by asoufi           ###   ########.fr       */
+/*   Created: 2026/12/05 11:51:05 by asoufi            #+#    #+#             */
+/*   Updated: 2026/12/19 11:32:45 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "../../include/push_swap.h"
 
-double calculate_disorder(t_stack *a)
+double	calculate_disorder(t_stack *a)
 {
 	t_node	*current;
 	t_node	*runner;
@@ -36,6 +37,6 @@ double calculate_disorder(t_stack *a)
 		}
 		current = current->next;
 	}
-		disorder = (double)mistake / paires;
+	disorder = (double)mistake / paires;
 	return (disorder);
 }

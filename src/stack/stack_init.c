@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 12:03:07 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/29 12:03:07 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:20:03 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	ps_init(t_ps *ps)
 	stack_init(&ps->a);
 	stack_init(&ps->b);
 	ft_bzero(&ps->stats, sizeof(t_stats));
-	ps->strategy = ADAPTIVE;
+	ps->strategy = "--adaptive";
 	ps->disorder = 0;
 	ps->bench = 0;
 	ps->print_ops = 1;

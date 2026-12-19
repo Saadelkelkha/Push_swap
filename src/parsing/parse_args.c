@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 11:48:38 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/29 11:48:38 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:19:20 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ static int	apply_flag(const char *s, t_ps *ps)
 	if (!s || !ps)
 		return (0);
 	if (!ft_strncmp(s, "--simple", 9))
-		ps->strategy = SIMPLE;
+		ps->strategy = "--simple";
 	else if (!ft_strncmp(s, "--medium", 9))
-		ps->strategy = MEDIUM;
+		ps->strategy = "--medium";
 	else if (!ft_strncmp(s, "--complex", 10))
-		ps->strategy = COMPLEX;
+		ps->strategy = "--complex";
 	else if (!ft_strncmp(s, "--adaptive", 11))
-		ps->strategy = ADAPTIVE;
+		ps->strategy = "--adaptive";
 	else if (!ft_strncmp(s, "--bench", 8))
 		ps->bench = 1;
 	else
@@ -38,14 +38,14 @@ static int	apply_flag(const char *s, t_ps *ps)
 	return (1);
 }
 
-static int	add_token(const char *tok, t_ps *ps)
+static int	add_nbr(const char *nbr, t_ps *ps)
 {
 	int		value;
 	t_node	*node;
 
-	if (!tok || !ps)
+	if (!nbr || !ps)
 		return (0);
-	if (!parse_number(tok, &value))
+	if (!parse_number(nbr, &value))
 		return (0);
 	node = stack_new_node(value);
 	if (!node)
@@ -56,29 +56,29 @@ static int	add_token(const char *tok, t_ps *ps)
 
 static int	add_arg(char *arg, t_ps *ps)
 {
-	char	**tokens;
+	char	**nbrs;
 	int		i;
 
 	if (!arg || !ps)
 		return (0);
-	tokens = ft_split(arg, ' ');
-	if (!tokens)
+	nbrs = ft_split(arg, ' ');
+	if (!nbrs)
 		return (0);
-	if (!tokens[0])
+	if (!nbrs[0])
 	{
-		free_tokens(tokens);
+		free_nbrs(nbrs);
 		return (0);
 	}
 	i = 0;
-	while (tokens[i])
+	while (nbrs[i])
 	{
-		if (!add_token(tokens[i++], ps))
+		if (!add_nbr(nbrs[i++], ps))
 		{
-			free_tokens(tokens);
+			free_nbrs(nbrs);
 			return (0);
 		}
 	}
-	free_tokens(tokens);
+	free_nbrs(nbrs);
 	return (1);
 }
 

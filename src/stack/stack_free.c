@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_free.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:36:25 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/11/30 10:36:25 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:54:34 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,17 +29,17 @@ void	stack_clear(t_stack *stack)
 	stack_init(stack);
 }
 
-void	free_tokens(char **tokens)
+void	free_nbrs(char **nbrs)
 {
 	int	i;
 
-	if (!tokens)
+	if (!nbrs)
 		return ;
 	i = 0;
-	while (tokens[i])
+	while (nbrs[i])
 	{
-		free(tokens[i]);
+		free(nbrs[i]);
 		i++;
 	}
-	free(tokens);
+	free(nbrs);
 }

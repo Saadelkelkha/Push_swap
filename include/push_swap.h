@@ -15,10 +15,9 @@
 
 # include <stdlib.h>
 # include <unistd.h>
-# include <limits.h> /* INT_MAX W INT_MIN */
-# include "../include/push_swap.h"
-#include "../src/DPrintf/ft_dprintf.h"
-#include "../src/Libft/libft.h"
+# include <limits.h>
+# include "../src/DPrintf/ft_dprintf.h"
+# include "../src/Libft/libft.h"
 
 /* Node */
 typedef struct s_node
@@ -53,22 +52,13 @@ typedef struct s_stats
 	int	rrr;
 }	t_stats;
 
-/* Strategies */
-typedef enum e_strategy
-{
-	SIMPLE,
-	MEDIUM,
-	COMPLEX,
-	ADAPTIVE
-}	t_strategy;
-
 /* Main Context */
 typedef struct s_ps
 {
 	t_stack		a;
 	t_stack		b;
 	t_stats		stats;
-	t_strategy	strategy;
+	char		*strategy;
 	double		disorder;
 	int			bench;
 	int			print_ops;
@@ -81,7 +71,7 @@ int		validate_duplicates(t_stack *a);
 int		validate_input(t_stack *a);
 
 /* utils */
-void	print_error(void);
+void	free_stacks(t_ps *ps);
 void	error_cleanup(t_ps *ps);/* NEW */
 
 /* Stack */
@@ -94,7 +84,7 @@ t_node	*stack_remove_top(t_stack *stack);
 t_node	*stack_remove_bottom(t_stack *stack);/* NEW */
 t_node	*stack_get_at(t_stack *stack, int position);
 void	stack_clear(t_stack *stack);
-void	free_tokens(char **tokens);/* NEW */
+void	free_nbrs(char **nbrs);/* NEW */
 
 /* Operations */
 void	op_sa(t_ps *ps);
@@ -123,13 +113,12 @@ void	coordinate_compression(t_stack *a);
 int		is_sorted(t_stack *stack);
 int		find_min(t_stack *stack);
 int		find_max(t_stack *stack);
-int	is_sorted(t_stack *stack);
-int	found_min_or_max(t_stack *stack, int min_or_max); // min = 0 | max = 1
+int		is_sorted(t_stack *stack);
+int		found_min_or_max(t_stack *stack, int min_or_max); // min = 0 | max = 1
 
 /* Benchmark */
 void	reset_stats(t_stats *stats);
 int		get_total_operations(t_stats *stats);
 void	print_benchmark(t_ps *ps);
-char	*get_strategy_name(t_strategy strategy);
 
 #endif

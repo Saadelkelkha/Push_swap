@@ -3,20 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   checker_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sel-kelk <sel-kelk@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 09:27:36 by sel-kelk          #+#    #+#             */
-/*   Updated: 2026/12/02 09:27:36 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 10:14:51 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_BONUS_H
 # define CHECKER_BONUS_H
 
-#include "../include/push_swap.h"
-#include "../src/Libft/libft.h"
-#include "./GET_NEXT_LINE/get_next_line.h"
-#include "../src/Printf/ft_printf.h"
+# include "../include/push_swap.h"
+# include "./GET_NEXT_LINE/get_next_line.h"
 
 int		read_instructions(t_list **lines);
 void	free_lines(t_list *lines);

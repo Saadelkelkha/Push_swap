@@ -6,7 +6,7 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:56:14 by asoufi            #+#    #+#             */
-/*   Updated: 2026/12/19 09:54:57 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:11:27 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static void	push_groups_to_b(t_ps *ps, int nbr_group)
 	while (ps->a.size > 0)
 	{
 		i = 0;
-		while (i < nbr_group && nbr_group - i <= ps->a.size)
+		while (i < nbr_group && ps->a.size > 0)
 		{
 			nearest = get_nearset_pos(nbr_group, *ps);
 			rra_to_top = ps->a.size - nearest;
@@ -80,8 +80,8 @@ static void	push_groups_to_b(t_ps *ps, int nbr_group)
 
 static void	push_all_to_a(t_ps *ps)
 {
-	int		rrb_to_top;
-	int		max_pos;
+	int	rrb_to_top;
+	int	max_pos;
 
 	while (ps->b.size)
 	{
@@ -99,7 +99,7 @@ static void	push_all_to_a(t_ps *ps)
 
 void	medium_sort(t_ps *ps)
 {
-	int		nbr_group;
+	int	nbr_group;
 
 	nbr_group = find_nbr_grp(ps->a.size);
 	coordinate_compression(&ps->a);

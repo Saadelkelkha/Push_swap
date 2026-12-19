@@ -6,13 +6,13 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:55:53 by asoufi            #+#    #+#             */
-/*   Updated: 2026/12/19 09:53:58 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:33:21 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static int bit_count(int max_val)
+static int	bit_count(int max_val)
 {
 	int	count;
 
@@ -22,7 +22,7 @@ static int bit_count(int max_val)
 	return (count);
 }
 
-static void push_or_rotate(t_ps *ps, t_node *current, int i)
+static void	push_or_rotate(t_ps *ps, t_node *current, int i)
 {
 	if ((((current->index >> i) & 1) == 0))
 		op_pb(ps);
@@ -30,12 +30,12 @@ static void push_or_rotate(t_ps *ps, t_node *current, int i)
 		op_ra(ps);
 }
 
-void complex_sort(t_ps *ps)
+void	complex_sort(t_ps *ps)
 {
-	t_node *current;
+	t_node	*current;
 	int		i;
 	int		j;
-	int 	stack_size;
+	int		stack_size;
 
 	i = 0;
 	stack_size = ps->a.size;

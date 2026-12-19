@@ -8,9 +8,7 @@ SRCS= \
 	src/algorithms/simple_sort.c \
 	src/analysis/coordinate_compression.c \
 	src/analysis/disorder.c \
-	src/algorithms/benchmark.c \
-	src/Printf/ft_print.c \
-	src/Printf/ft_printf.c \
+	src/benchmark/benchmark.c \
 	src/DPrintf/ft_dprint.c \
 	src/DPrintf/ft_dprintf.c \
 	src/parsing/parse_args.c \

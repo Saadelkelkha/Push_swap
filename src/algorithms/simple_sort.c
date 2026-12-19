@@ -6,7 +6,7 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:56:20 by asoufi            #+#    #+#             */
-/*   Updated: 2026/12/19 09:55:26 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 11:59:03 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ int	found_min_or_max(t_stack *stack, int min_or_max)
 		pos++;
 		current = current->next;
 	}
-
 	return (value_pos);
 }
 
@@ -66,6 +65,12 @@ void	simple_sort(t_ps *ps)
 	coordinate_compression(&ps->a);
 	while (ps->a.size > 0)
 	{
+		if (ps->a.size == 2)
+		{
+			if (!is_sorted(&ps->a))
+				op_sa(ps);
+			break ;
+		}
 		min_pos = found_min_or_max(&ps->a, 0);
 		found_pos_and_push(ps, min_pos);
 	}
