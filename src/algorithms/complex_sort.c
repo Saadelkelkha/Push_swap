@@ -6,100 +6,51 @@
 /*   By: sel-kelk <sel-kelk@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:55:53 by asoufi            #+#    #+#             */
-/*   Updated: 2026/12/12 15:57:34 by sel-kelk         ###   ########.fr       */
+/*   Updated: 2026/12/19 09:53:58 by sel-kelk         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../include/push_swap.h"
 
-static int	get_how_much_byte(int value)
+static int bit_count(int max_val)
 {
-	int	i;
-	int	n;
+	int	count;
+
+	count = 0;
+	while ((max_val >> count) > 0)
+		count++;
+	return (count);
+}
+
+static void push_or_rotate(t_ps *ps, t_node *current, int i)
+{
+	if ((((current->index >> i) & 1) == 0))
+		op_pb(ps);
+	else
+		op_ra(ps);
+}
+
+void complex_sort(t_ps *ps)
+{
+	t_node *current;
+	int		i;
+	int		j;
+	int 	stack_size;
 
 	i = 0;
-	n = 1;
-	while (value >= n)
-	{
-		i++;
-		n *= 2;
-	}
-	return (i);
-}
-
-int	get_bit_value(int i, int value)
-{
-	int	j;
-	int	n;
-
-	j = get_how_much_byte(value);
-	if (j == i)
-		return (1);
-	else if (j < i)
-		return (0);
-	else
-	{
-		n = 1;
-		while (value >= n)
-			n *= 2;
-		return (get_bit_value(i, value - (n / 2)));
-	}
-}
-
-void	push_or_rotate(t_ps *ps, int i)
-{
-	int	size;
-	int	j;
-
-	j = 0;
-	size = ps->a.size;
-	while (j < size)
-	{
-		if (!get_bit_value(i, ps->a.top->index))
-			op_pb(ps);
-		else
-			op_ra(ps);
-		j++;
-	}
-}
-
-void	complex_sort(t_ps *ps)
-{
-	int		nb_bits;
-	int		i;
-
+	stack_size = ps->a.size;
 	coordinate_compression(&ps->a);
-	i = 1;
-	nb_bits = get_how_much_byte(ps->a.size - 1);
-	while (i <= nb_bits)
+	while (i < bit_count(stack_size - 1))
 	{
-		push_or_rotate(ps, i);
-		while (ps->b.size)
+		j = 0;
+		while (j < stack_size)
+		{
+			current = ps->a.top;
+			push_or_rotate(ps, current, i);
+			j++;
+		}
+		while (ps->b.size > 0)
 			op_pa(ps);
 		i++;
 	}
-}
-
-#include <stdio.h>
-int	main (int argc, char **argv)
-{
-	t_ps *ps;
-	// t_node *current;
-
-	ps = malloc(sizeof(t_ps));
-	if (!ps)
-		return (1);
-	ps_init(ps);
-	parse_args(argc, argv, ps);
-	complex_sort(ps);
-	// current = ps->a.top;
-	// printf("###############STACK A\n");
-	// while (current)
-	// {
-	// 	printf("%d, ", current->value);
-	// 	current = current->next;
-	// }
-	// printf("\n");
-	// printf("banch : %d\n", ps->stats.pa + ps->stats.pb + ps->stats.sa+ ps->stats.sb+ ps->stats.ss+ ps->stats.ra+ ps->stats.rb+ ps->stats.rr + ps->stats.rra+ ps->stats.rrb+ ps->stats.rrr);
-	return (0);
 }

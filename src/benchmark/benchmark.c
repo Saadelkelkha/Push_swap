@@ -21,6 +21,22 @@ int get_total_operations(t_stats *stats)
 		stats->sb + stats->ss);
 }
 
+static void	print_disorder(double disorder)
+{
+	int	integer_part;
+	int	decimal_part;
+
+	integer_part = (int)disorder;// 10.01
+	decimal_part = (disorder * 100 + 0.0000001) - (integer_part * 100);
+	ft_dprintf(2, "[bench] Disorder: ");
+	if (integer_part < 10)
+		ft_dprintf(2, "0");
+	ft_dprintf(2, "%d.", integer_part);
+	if (decimal_part < 10)
+		ft_dprintf(2, "0");
+	ft_dprintf(2, "%d%%\n", decimal_part);
+}
+
 void print_benchmark(t_ps *ps)
 {
 	int total_ops;
@@ -32,8 +48,7 @@ void print_benchmark(t_ps *ps)
 	disorder_percent = (int)(ps->disorder * 100);
 	ft_dprintf(2, "[bench] Strategy: %s\n",
 		get_strategy_name(ps->strategy));
-	ft_dprintf(2, "[bench] Disorder: %d%%\n",
-		disorder_percent);
+	print_disorder(ps->disorder);
 	ft_dprintf(2, "[bench] Total operations: %d\n", total_ops);
 	ft_dprintf(2, "[bench] sa: %d | sb: %d | ss: %d\n",
 		ps->stats.sa, ps->stats.sb, ps->stats.ss);

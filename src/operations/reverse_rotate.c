@@ -31,7 +31,7 @@ void	op_rra(t_ps *ps)
 		return ;
 	ps->stats.rra++;
 	if (ps->print_ops)
-		ft_printf("rra\n");
+		ft_dprintf(1, "rra\n");
 }
 
 void	op_rrb(t_ps *ps)
@@ -40,7 +40,7 @@ void	op_rrb(t_ps *ps)
 		return ;
 	ps->stats.rrb++;
 	if (ps->print_ops)
-		ft_printf("rrb\n");
+		ft_dprintf(1, "rrb\n");
 }
 
 void	op_rrr(t_ps *ps)
@@ -56,5 +56,5 @@ void	op_rrr(t_ps *ps)
 		return ;
 	ps->stats.rrr++;
 	if (ps->print_ops)
-		ft_printf("rrr\n");
+		ft_dprintf(1, "rrr\n");
 }
