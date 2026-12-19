@@ -109,10 +109,7 @@ void	adaptive_sort(t_ps *ps);
 double	calculate_disorder(t_stack *a);
 void	coordinate_compression(t_stack *a);
 
-/* Utilities */ // check it
-int		is_sorted(t_stack *stack);
-int		find_min(t_stack *stack);
-int		find_max(t_stack *stack);
+/* Utilities */
 int		is_sorted(t_stack *stack);
 int		found_min_or_max(t_stack *stack, int min_or_max); // min = 0 | max = 1
 

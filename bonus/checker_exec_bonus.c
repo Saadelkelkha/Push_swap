@@ -59,21 +59,3 @@ int	exec_instruction(t_ps *ps, const char *line)
 		return (op_rrr(ps), 1);
 	return (0);
 }
-
-int	checker_is_sorted(t_stack *a)
-{
-	t_node	*node;
-
-	if (!a)
-		return (0);
-	if (a->size < 2)
-		return (1);
-	node = a->top;
-	while (node && node->next)
-	{
-		if (node->value > node->next->value)
-			return (0);
-		node = node->next;
-	}
-	return (1);
-}

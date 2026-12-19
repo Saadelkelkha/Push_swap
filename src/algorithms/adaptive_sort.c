@@ -19,18 +19,10 @@ void	adaptive_sort(t_ps *ps)
 	disorder = calculate_disorder(&ps->a);
 	ps->disorder = disorder;
 	if (disorder < 0.2)
-	{
-		ps->strategy = "--simple";
 		simple_sort(ps);
-	}
 	else if (disorder < 0.5)
-	{
-		ps->strategy = "--medium";
 		medium_sort(ps);
-	}
 	else
-	{
-		ps->strategy = "--complex";
 		complex_sort(ps);
-	}
+
 }

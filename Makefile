@@ -1,6 +1,7 @@
-NAME= push_swap
-CC= cc
-SRCS= \
+NAME = push_swap
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = \
 	src/main.c \
 	src/algorithms/complex_sort.c \
 	src/algorithms/adaptive_sort.c \
@@ -38,12 +39,12 @@ SRCS= \
 	src/Libft/ft_strdup.c \
 	src/Libft/ft_strchr.c
 
-OBJS= $(SRCS:.c=.o)
+OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(OBJS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

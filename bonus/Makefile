@@ -1,6 +1,7 @@
-NAME= checker
-CC= cc
-SRCS= \
+NAME = checker
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+SRCS = \
 	checker_bonus.c \
 	checker_exec_bonus.c \
 	checker_read_bonus.c \
@@ -37,7 +38,7 @@ OBJS= $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(OBJS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
 clean:
 	rm -f $(OBJS)

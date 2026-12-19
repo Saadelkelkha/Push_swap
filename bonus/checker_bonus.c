@@ -48,7 +48,7 @@ int	main(int argc, char **argv)
 		return (error_cleanup(&ps), 1);
 	if (main_helper(&ps, lines))
 		return (1);
-	if (checker_is_sorted(&ps.a) && ps.b.size == 0)
+	if (is_sorted(&ps.a) && ps.b.size == 0)
 		return (ft_dprintf(1, "OK\n"), free_lines(lines), free_stacks(&ps), 0);
 	return (ft_dprintf(1, "KO\n"), free_lines(lines), free_stacks(&ps), 0);
 }
