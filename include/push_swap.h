@@ -65,6 +65,7 @@ typedef struct s_ps
 }	t_ps;
 
 /* Parsing */
+int		add_arg(char *arg, t_ps *ps);
 int		parse_args(int argc, char **argv, t_ps *ps);
 int		parse_number(const char *str, int *result);
 int		validate_duplicates(t_stack *a);
@@ -100,6 +101,8 @@ void	op_rrb(t_ps *ps);
 void	op_rrr(t_ps *ps);
 
 /* Algorithms */
+void	less_then_six(t_ps *ps);
+void	selection_sort(t_ps *ps);
 void	simple_sort(t_ps *ps);
 void	medium_sort(t_ps *ps);
 void	complex_sort(t_ps *ps);

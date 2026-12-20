@@ -101,8 +101,13 @@ void	medium_sort(t_ps *ps)
 {
 	int	nbr_group;
 
-	nbr_group = find_nbr_grp(ps->a.size);
-	coordinate_compression(&ps->a);
-	push_groups_to_b(ps, nbr_group);
-	push_all_to_a(ps);
+	if (ps->a.size <= 5)
+		less_then_six(ps);
+	else
+	{
+		nbr_group = find_nbr_grp(ps->a.size);
+		coordinate_compression(&ps->a);
+		push_groups_to_b(ps, nbr_group);
+		push_all_to_a(ps);
+	}
 }

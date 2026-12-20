@@ -37,14 +37,21 @@ int	main(int argc, char **argv)
 {
 	t_ps	ps;
 	t_list	*lines;
+	int		i;
 
 	if (argc == 1)
 		return (0);
 	ps_init(&ps);
 	ps.print_ops = 0;
 	lines = NULL;
-	if (!parse_args(argc, argv, &ps) || !validate_input(&ps.a)
-		|| !read_instructions(&lines))
+	i = 1;
+	while (i < argc)
+	{
+		if (!add_arg(argv[i], &ps))
+			return (error_cleanup(&ps), 1);
+		i++;
+	}
+	if (!validate_input(&ps.a) || !read_instructions(&lines))
 		return (error_cleanup(&ps), 1);
 	if (main_helper(&ps, lines))
 		return (1);

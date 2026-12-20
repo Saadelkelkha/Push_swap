@@ -1,7 +1,5 @@
-[bench] Strategy: --complex
-[bench] Disorder: 00.42%
-[bench] Total operations: 369
-[bench] sa: 0 | sb: 0 | ss: 0
-[bench] pa: 119 | pb: 119
-[bench] ra: 105 | rb: 26 | rr: 0
-[bench] rra: 0 | rrb: 0 | rrr: 0
+[bench] disorder:  100.00%
+[bench] strategy:  Simple / O(n²)
+[bench] total_ops:  10
+[bench] sa:  1  sb:  0  ss:  0  pa:  3  pb:  3
+[bench] ra:  0  rb:  0  rr:  0  rra:  3  rrb:  0  rrr:  0

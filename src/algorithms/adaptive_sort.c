@@ -21,8 +21,17 @@ void	adaptive_sort(t_ps *ps)
 	if (disorder < 0.2)
 		simple_sort(ps);
 	else if (disorder < 0.5)
-		medium_sort(ps);
+	{
+		if (ps->a.size <= 5)
+			simple_sort(ps);
+		else
+			medium_sort(ps);
+	}
 	else
-		complex_sort(ps);
-
+	{
+		if (ps->a.size <= 5)
+			simple_sort(ps);
+		else
+			complex_sort(ps);
+	}
 }

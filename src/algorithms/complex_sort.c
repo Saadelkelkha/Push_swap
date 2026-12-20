@@ -22,17 +22,29 @@ static int	bit_count(int max_val)
 	return (count);
 }
 
-static void	push_or_rotate(t_ps *ps, t_node *current, int i)
+static void	push_or_rotate(t_ps *ps, int i)
 {
-	if ((((current->index >> i) & 1) == 0))
-		op_pb(ps);
-	else
-		op_ra(ps);
+	int		j;
+	int		new_size_a;
+	t_node	*current;
+
+	j = 0;
+	new_size_a = ps->a.size;
+	while (j < new_size_a)
+	{
+		current = ps->a.top;
+		if ((((current->index >> i) & 1) == 0))
+			op_pb(ps);
+		else
+			op_ra(ps);
+		j++;
+	}
 }
 
-static void	push_or_rotate_in_b(t_ps *ps, t_node *current, int i)
+static void	push_or_rotate_in_b(t_ps *ps, int i)
 {
-	int	stack_size_b;
+	int		stack_size_b;
+	t_node	*current;
 
 	stack_size_b = ps->b.size;
 	if (i != 0)
@@ -51,28 +63,22 @@ static void	push_or_rotate_in_b(t_ps *ps, t_node *current, int i)
 
 void	complex_sort(t_ps *ps)
 {
-	t_node	*current;
 	int		i;
-	int		j;
 	int		stack_size_a;
-	int		new_size_a;
 
-	i = 0;
-	coordinate_compression(&ps->a);
-	stack_size_a = ps->a.size;
-	while (i < bit_count(stack_size_a - 1))
+	if (ps->a.size <= 5)
+		less_then_six(ps);
+	else
 	{
-		j = 0;
-		new_size_a = ps->a.size;
-		while (j < new_size_a)
+		i = 0;
+		stack_size_a = ps->a.size;
+		while (i < bit_count(stack_size_a - 1))
 		{
-			current = ps->a.top;
-			push_or_rotate(ps, current, i);
-			j++;
+			push_or_rotate(ps, i);
+			push_or_rotate_in_b(ps, i);
+			i++;
 		}
-		push_or_rotate_in_b(ps, current, i);
-		i++;
+		while (ps->b.size > 0)
+			op_pa(ps);
 	}
-	while (ps->b.size > 0)
-		op_pa(ps);
 }

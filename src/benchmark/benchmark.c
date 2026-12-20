@@ -22,6 +22,26 @@ int	get_total_operations(t_stats *stats)
 		+ stats->sb + stats->ss);
 }
 
+static void	print_strategy(t_ps ps)
+{
+	if (!ft_strncmp(ps.strategy, "--simple", 9))
+		ft_dprintf(2, "[bench] strategy:  %s\n", "Simple / O(n²)");
+	else if (!ft_strncmp(ps.strategy, "--medium", 9))
+		ft_dprintf(2, "[bench] strategy:  %s\n", "Medium / O(n√n)");
+	else if (!ft_strncmp(ps.strategy, "--complex", 10))
+		ft_dprintf(2, "[bench] strategy:  %s\n", "Complex / O(n log n)");
+	else
+	{
+		ft_dprintf(2, "[bench] strategy:  %s", "Adaptive / ");
+		if (ps.disorder < 0.2)
+			ft_dprintf(2, "O(n²)\n");
+		else if (ps.disorder < 0.5)
+			ft_dprintf(2, "O(n√n)\n");
+		else
+			ft_dprintf(2, "O(n log n)\n");
+	}
+}
+
 static void	print_disorder(double disorder)
 {
 	int	integer_part;
@@ -46,28 +66,16 @@ void	print_benchmark(t_ps *ps)
 	int	total_ops;
 
 	if (!ps || !ps->bench)
-	return ;
+		return ;
 	total_ops = get_total_operations(&ps->stats);
 	print_disorder(ps->disorder);
-	if (!ft_strncmp(ps->strategy, "--simple", 9))
-		ft_dprintf(2, "[bench] strategy:  %s\n", "Simple / O(n²)");
-	else if (!ft_strncmp(ps->strategy, "--medium", 9))
-		ft_dprintf(2, "[bench] strategy:  %s\n", "Medium / O(n√n)");
-	else if (!ft_strncmp(ps->strategy, "--complex", 10))
-		ft_dprintf(2, "[bench] strategy:  %s\n", "Complex / O(n log n)");
-	else
-	{
-		ft_dprintf(2, "[bench] strategy:  %s", "Adaptive / ");
-		if (ps->disorder < 0.2)
-			ft_dprintf(2, "O(n²)\n");
-		else if (ps->disorder < 0.5)
-			ft_dprintf(2, "O(n√n)\n");
-		else
-			ft_dprintf(2, "O(n log n)\n");
-	}
+	print_strategy(*ps);
 	ft_dprintf(2, "[bench] total_ops:  %d\n", total_ops);
-	ft_dprintf(2, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
+	ft_dprintf(2,
+		"[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 		ps->stats.sa, ps->stats.sb, ps->stats.ss, ps->stats.pa, ps->stats.pb);
-	ft_dprintf(2, "[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n",
-		ps->stats.ra, ps->stats.rb, ps->stats.rr, ps->stats.rra, ps->stats.rrb, ps->stats.rrr);
+	ft_dprintf(2,
+		"[bench] ra:  %d  rb:  %d  rr:  %d  rra:  %d  rrb:  %d  rrr:  %d\n",
+		ps->stats.ra, ps->stats.rb, ps->stats.rr, ps->stats.rra,
+		ps->stats.rrb, ps->stats.rrr);
 }

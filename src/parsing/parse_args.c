@@ -54,7 +54,7 @@ static int	add_nbr(const char *nbr, t_ps *ps)
 	return (1);
 }
 
-static int	add_arg(char *arg, t_ps *ps)
+int	add_arg(char *arg, t_ps *ps)
 {
 	char	**nbrs;
 	int		i;

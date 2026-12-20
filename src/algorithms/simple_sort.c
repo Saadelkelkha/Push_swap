@@ -58,7 +58,7 @@ static void	found_pos_and_push(t_ps *ps, int element_pos)
 	}
 }
 
-void	simple_sort(t_ps *ps)
+void	selection_sort(t_ps *ps)
 {
 	int		min_pos;
 
@@ -76,4 +76,9 @@ void	simple_sort(t_ps *ps)
 	}
 	while (ps->b.size > 0)
 		op_pa(ps);
+}
+
+void	simple_sort(t_ps *ps)
+{
+	less_then_six(ps);
 }
