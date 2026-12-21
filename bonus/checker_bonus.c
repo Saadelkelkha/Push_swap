@@ -12,23 +12,46 @@
 
 #include "./checker_bonus.h"
 
-static int	main_helper(t_ps *ps, t_list *lines)
+static int	exec_instruction(t_ps *ps, const char *line)
 {
-	t_list	*line;
+	if (!ps || !line)
+		return (0);
+	if (!ft_strncmp("sa\n", line, 4))
+		return (op_sa(ps), 1);
+	if (!ft_strncmp("sb\n", line, 4))
+		return (op_sb(ps), 1);
+	if (!ft_strncmp("ss\n", line, 4))
+		return (op_ss(ps), 1);
+	if (!ft_strncmp("pa\n", line, 4))
+		return (op_pa(ps), 1);
+	if (!ft_strncmp("pb\n", line, 4))
+		return (op_pb(ps), 1);
+	if (!ft_strncmp("ra\n", line, 4))
+		return (op_ra(ps), 1);
+	if (!ft_strncmp("rb\n", line, 4))
+		return (op_rb(ps), 1);
+	if (!ft_strncmp("rr\n", line, 4))
+		return (op_rr(ps), 1);
+	if (!ft_strncmp("rra\n", line, 5))
+		return (op_rra(ps), 1);
+	if (!ft_strncmp("rrb\n", line, 5))
+		return (op_rrb(ps), 1);
+	if (!ft_strncmp("rrr\n", line, 5))
+		return (op_rrr(ps), 1);
+	return (0);
+}
 
-	line = lines;
+static int	main_helper(t_ps *ps)
+{
+	char	*line;
+
+	line = get_next_line(0);
 	while (line)
 	{
-		if (!is_valid_instruction(line->content))
-			return (free_lines(lines), error_cleanup(ps), free(ps), 1);
-		line = line->next;
-	}
-	line = lines;
-	while (line)
-	{
-		if (!exec_instruction(ps, line->content))
-			return (free_lines(lines), error_cleanup(ps), free(ps), 1);
-		line = line->next;
+		if (!exec_instruction(ps, line))
+			return (error_cleanup(ps), free(line), 1);
+		free(line);
+		line = get_next_line(0);
 	}
 	return (0);
 }
@@ -36,14 +59,12 @@ static int	main_helper(t_ps *ps, t_list *lines)
 int	main(int argc, char **argv)
 {
 	t_ps	ps;
-	t_list	*lines;
 	int		i;
 
 	if (argc == 1)
 		return (0);
 	ps_init(&ps);
 	ps.print_ops = 0;
-	lines = NULL;
 	i = 1;
 	while (i < argc)
 	{
@@ -51,11 +72,11 @@ int	main(int argc, char **argv)
 			return (error_cleanup(&ps), 1);
 		i++;
 	}
-	if (!validate_input(&ps.a) || !read_instructions(&lines))
+	if (!validate_input(&ps.a))
 		return (error_cleanup(&ps), 1);
-	if (main_helper(&ps, lines))
+	if (main_helper(&ps))
 		return (1);
 	if (is_sorted(&ps.a) && ps.b.size == 0)
-		return (ft_dprintf(1, "OK\n"), free_lines(lines), free_stacks(&ps), 0);
-	return (ft_dprintf(1, "KO\n"), free_lines(lines), free_stacks(&ps), 0);
+		return (ft_dprintf(1, "OK\n"), free_stacks(&ps), 0);
+	return (ft_dprintf(1, "KO\n"), free_stacks(&ps), 0);
 }

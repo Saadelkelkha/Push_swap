@@ -1,223 +1,288 @@
-*This activity has been created as part of the 42 curriculum by sel-kelk, asoufi*
+*This activity has been created as part of the 42 curriculum by sel-kelk, asoufi.*
 
 # Push_swap
 
-An optimized integer sorting project developed as part of the 42 curriculum. The goal of **push_swap** is to sort a stack of integers in ascending order using a second auxiliary stack and a limited set of allowed operations, while minimizing the total number of operations.
-
----
-
 ## Description
 
-`push_swap` is a performance-oriented C project. Given a list of integers as arguments, the program generates and displays a sequence of stack operations that sorts the numbers in ascending order.
+**Push_swap** is a 42 school project that consists of sorting a stack of integers using a second auxiliary stack and a limited set of predefined operations.
 
-The project uses two stacks:
+The objective is to sort the numbers in ascending order while minimizing the total number of operations.
 
-- **Stack A:** Contains the initial unsorted integers.
-- **Stack B:** An auxiliary stack used during the sorting process.
+The project uses different sorting strategies depending on the selected algorithm or the initial disorder of the input.
 
-### Allowed Operations
+The program works with two stacks:
 
-- **Swap (`sa`, `sb`, `ss`):** Swap the top two elements of Stack A, Stack B, or both.
-- **Push (`pa`, `pb`):** Move the top element from one stack to the other.
-- **Rotate (`ra`, `rb`, `rr`):** Move the top element to the bottom of the stack.
-- **Reverse Rotate (`rra`, `rrb`, `rrr`):** Move the bottom element to the top of the stack.
+- **Stack A:** Contains the initial numbers and must be sorted.
+- **Stack B:** Auxiliary stack used during sorting.
 
----
+The available operations are:
+
+- `sa`, `sb`, `ss`: Swap the first two elements.
+- `pa`, `pb`: Push the top element from one stack to the other.
+- `ra`, `rb`, `rr`: Rotate stacks upwards.
+- `rra`, `rrb`, `rrr`: Rotate stacks downwards.
 
 ## Instructions
 
 ### Compilation
 
-The project is compiled using the root `Makefile`, which builds the required internal libraries and the `push_swap` executable.
+Compile the project using:
 
 ```bash
-make        # Compile the project
-make clean  # Remove object files
-make fclean # Remove object files and executable
-make re     # Clean and rebuild everything
+make
 ```
 
-The project is compiled with:
+Clean object files:
 
 ```bash
--Wall -Wextra -Werror
+make clean
+```
+
+Remove object files and the executable:
+
+```bash
+make fclean
+```
+
+Recompile everything:
+
+```bash
+make re
 ```
 
 ### Execution
 
-Pass integers as separate arguments or as a quoted string:
+Run the program with a list of integers:
 
 ```bash
-./push_swap 4 67 3 87 23
-
-./push_swap "4 67 3 87 23"
+./push_swap 4 2 7 1 3
 ```
 
-### Strategy Flags
+You can also provide numbers as a single argument:
 
-The program supports the following strategy-selection and diagnostic flags:
+```bash
+./push_swap "4 2 7 1 3"
+```
 
-| Flag | Description | Target Complexity |
+### Available Strategies
+
+The program supports four sorting strategies:
+
+```bash
+./push_swap --simple 4 2 7 1 3
+./push_swap --medium 4 2 7 1 3
+./push_swap --complex 4 2 7 1 3
+./push_swap --adaptive 4 2 7 1 3
+```
+
+If no strategy is specified, the program uses the adaptive strategy by default.
+
+### Benchmark
+
+The `--bench` flag enables benchmark information.
+
+```bash
+./push_swap --bench 4 2 7 1 3
+```
+
+You can combine it with any strategy:
+
+```bash
+./push_swap --complex --bench 4 2 7 1 3
+```
+
+Benchmark information is printed to **standard error (fd 2)**, while sorting operations are printed to **standard output (fd 1)**.
+
+The benchmark displays:
+
+- Initial disorder percentage.
+- Selected sorting strategy and its complexity.
+- Total number of operations.
+- Number of times each operation was executed.
+
+### Input Validation
+
+The program validates its input and handles:
+
+- Invalid characters and non-numeric arguments.
+- Integer overflow.
+- Duplicate numbers.
+- Empty or invalid input.
+
+Invalid input displays:
+
+```text
+Error
+```
+
+## Algorithms
+
+The project implements four sorting strategies. Their complexity is evaluated in terms of the number of Push_swap operations generated, rather than the execution time of traditional array-based sorting algorithms.
+
+### 1. Simple Sort — O(n²)
+
+The simple strategy uses **Selection Sort**.
+
+The algorithm repeatedly searches for the smallest element in Stack A, brings it to the top using rotations, and pushes it to Stack B.
+
+Once all elements have been transferred, they are pushed back to Stack A.
+
+The implementation uses coordinate compression to assign each number a rank based on its value. This makes comparisons easier because the algorithm works with indexes instead of the original integer values.
+
+**Why this algorithm?**
+
+Selection Sort is simple to understand and implement. It is suitable for small inputs and inputs with relatively low disorder.
+
+Its quadratic complexity makes it less suitable for large stacks.
+
+### 2. Medium Sort — O(n√n)
+
+The medium strategy uses a **Chunk Sort** approach.
+
+The algorithm divides the compressed indexes into groups (chunks).
+
+It searches for elements belonging to the current group, rotates Stack A to bring the nearest suitable element to the top, and pushes it to Stack B.
+
+After transferring all elements, it repeatedly finds the largest element in Stack B and pushes it back to Stack A.
+
+**Why this algorithm?**
+
+Chunk Sort reduces unnecessary rotations compared with a simple selection-based approach when handling medium-sized inputs.
+
+Dividing the numbers into groups helps organize the transfer between the two stacks and provides a balance between the number of rotations and push operations.
+
+### 3. Complex Sort — O(n log n)
+
+The complex strategy uses **LSD Radix Sort** with binary representation.
+
+First, coordinate compression assigns each number an index representing its sorted position.
+
+The algorithm then processes the binary bits of these indexes, starting from the least significant bit.
+
+For each bit:
+
+1. Examine the elements in Stack A.
+2. If the current bit is `0`, push the element to Stack B using `pb`.
+3. If the current bit is `1`, rotate Stack A using `ra`.
+4. Process Stack B according to the current bit.
+5. Continue with the next bit.
+
+After processing the bits, the elements are collected back into Stack A.
+
+The number of passes depends on the number of bits needed to represent the largest compressed index.
+
+**Why this algorithm?**
+
+Radix Sort provides a predictable number of passes and avoids repeatedly searching for minimum or maximum elements.
+
+It is suitable for larger inputs because its number of operations grows approximately with the number of elements multiplied by the number of bits.
+
+### 4. Adaptive Sort
+
+The adaptive strategy automatically selects a sorting algorithm according to the initial disorder of Stack A.
+
+The disorder is calculated by counting the number of pairs that are in the wrong order.
+
+The formula is:
+
+```text
+disorder = mistakes / total_pairs
+```
+
+Where:
+
+- `mistakes` represents the number of pairs where the earlier element is greater than the later element.
+- `total_pairs` represents the total possible pairs:
+
+```text
+total_pairs = n * (n - 1) / 2
+```
+
+The strategy selection is based on these thresholds:
+
+| Disorder | Selected algorithm | Complexity |
 |---|---|---|
-| `--simple` | Selection Sort for small inputs | \(O(n^2)\) |
-| `--medium` | Chunk-based sorting strategy | \(O(n\sqrt{n})\) |
-| `--complex` | Bitwise Radix Sort | \(O(n\log n)\) |
-| `--adaptive` | Selects a strategy based on input disorder | Adaptive |
-| `--bench` | Displays disorder and operation statistics on `stderr` | Diagnostic |
+| Below 20% | Simple Sort | O(n²) |
+| 20% to below 50% | Medium Sort | O(n√n) |
+| 50% or above | Complex Sort | O(n log n) |
 
-The default strategy is `--adaptive`.
+For inputs containing five elements or fewer, the program uses the small-stack sorting algorithm.
 
-### Examples
+**Why this algorithm?**
 
-```bash
-# Default adaptive strategy
-./push_swap 3 1 2
+Different inputs have different initial arrangements. A nearly sorted stack may require fewer operations with a simple algorithm, while a highly disordered stack benefits from a more scalable algorithm.
 
-# Select a specific strategy
-./push_swap --simple 3 1 2
-./push_swap --medium 5 1 4 2 3
-./push_swap --complex 45 12 89 3 22 100 7
+The adaptive strategy attempts to choose an appropriate algorithm based on the initial arrangement rather than always using the same sorting method.
 
-# Display benchmark information
-./push_swap --bench 4 67 3 87 23
-```
+### Bonus: Checker
 
-### Validation with the 42 Checker
+The bonus implements a separate program called `checker`.
 
-You can verify the generated operations using `checker_linux`:
+Compile it with:
 
 ```bash
-ARG="4 67 3 87 23"
-./push_swap $ARG | ./checker_linux $ARG
+make
 ```
 
-The checker should return `OK` when the operations correctly sort the stack.
+Run it by providing the same initial numbers to `checker`, then piping the operations generated by `push_swap`:
 
----
+```bash
+./push_swap 4 2 7 1 3 | ./bonus/checker 4 2 7 1 3
+```
 
-## Algorithm Justifications
+The Checker reads instructions from standard input (FD 0), executes them on stack A and stack B, and verifies the final state.
 
-To handle different input sizes and disorder levels, `push_swap` implements four complementary sorting strategies.
+It supports all eleven allowed operations:
 
-### 1. Simple Strategy — \(O(n^2)\)
+- `sa`, `sb`, `ss`: Swap the first two elements.
+- `pa`, `pb`: Push the top element from one stack to the other.
+- `ra`, `rb`, `rr`: Rotate stacks upward.
+- `rra`, `rrb`, `rrr`: Rotate stacks downward.
 
-**Target:** Very small inputs (up to 5 elements).
+The Checker uses `get_next_line()` to read instructions line by line.
 
-**Mechanism:**
+Each instruction is validated by `exec_instruction()`. If an instruction is invalid, the program displays `Error` and exits.
 
-- Finds the position of the minimum element in Stack A.
-- Rotates or reverse-rotates it to the top.
-- Pushes it to Stack B.
-- Repeats until the remaining elements can be sorted efficiently.
-- Pushes the elements back to Stack A.
+After processing all instructions:
+- **OK:** Stack A is sorted in ascending order and stack B is empty.
+- **KO:** The stacks do not satisfy the sorting conditions.
 
-For three elements, a dedicated sorting procedure can sort the stack in at most three operations.
+The Checker also validates the input numbers and rejects duplicates or invalid integer arguments.
 
-**Justification:**
+### sel-kelk
 
-For small inputs, the quadratic complexity is acceptable. The simplicity of the algorithm also makes it easy to understand and maintain.
+Responsible for:
 
-### 2. Medium Strategy — \(O(n\sqrt{n})\)
+- Input parsing and validation.
+- Integer and duplicate validation.
+- Stack initialization and memory management.
+- Stack operations (`push`, `swap`, `rotate`, and `reverse rotate`).
+- Utility functions.
+- `get_next_line` bonus implementation.
+- `ft_dprintf` implementation.
 
-**Target:** Medium-sized inputs (approximately 10 to 100 elements).
+### asoufi
 
-**Mechanism:**
+Responsible for:
 
-- Uses coordinate compression to map the original values to ranks in the range \([0,n-1]\).
-- Divides the ranks into approximately \(\sqrt{n}\) chunks.
-- Finds elements belonging to the current chunk in Stack A.
-- Uses rotations and reverse rotations to bring selected elements to the top.
-- Pushes selected elements to Stack B.
-- Retrieves elements from Stack B in descending order to rebuild Stack A in ascending order.
+- Sorting algorithm design and implementation.
+- Simple Sort (Selection Sort).
+- Medium Sort (Chunk Sort).
+- Complex Sort (Radix Sort).
+- Adaptive strategy.
+- Coordinate compression.
+- Disorder calculation.
+- Benchmark system.
+- Strategy selection based on input disorder.
 
-**Justification:**
-
-Chunk-based sorting reduces unnecessary rotations by processing groups of nearby ranks instead of searching for elements in a completely unrestricted range.
-
-### 3. Complex Strategy — \(O(n\log n)\)
-
-**Target:** Large inputs, especially 500 elements.
-
-**Mechanism:**
-
-Uses a non-comparative algorithm called **Bitwise LSD Radix Sort**, operating on compressed indices.
-
-The algorithm examines bits from the least significant bit to the most significant bit.
-
-For each bit position:
-
-- If the current element's bit is `0`, it is pushed from Stack A to Stack B.
-- If the bit is `1`, it is rotated within Stack A.
-- After processing all elements, everything in Stack B is pushed back to Stack A.
-
-The number of passes depends on the number of bits required to represent the largest compressed index:
-
-\[
-k = \lceil \log_2(n) \rceil
-\]
-
-**Justification:**
-
-Radix Sort provides predictable \(O(n\log n)\) complexity for this implementation and performs consistently regardless of the initial input order.
-
-### 4. Adaptive Strategy
-
-**Mechanism:**
-
-The adaptive strategy calculates the initial disorder of Stack A before sorting.
-
-The disorder metric is defined as:
-
-\[
-D = \frac{\text{Number of Inversions}}{\frac{n(n-1)}{2}}
-\]
-
-An inversion is a pair of elements that are in the wrong relative order.
-
-The result ranges from `0` to `1`:
-
-- `0`: The stack is already sorted.
-- `1`: The stack is in reverse order.
-
-**Strategy Selection:**
-
-| Disorder | Selected Strategy |
-|---|---|
-| \(D < 0.20\) | Simple |
-| \(0.20 \leq D < 0.50\) | Medium |
-| \(D \geq 0.50\) | Complex |
-
-**Justification:**
-
-The adaptive strategy uses the initial arrangement of the elements to choose an appropriate sorting algorithm instead of applying the same strategy to every input.
-
----
-
-## Learner Contributions
-
-| Learner Login | Contributions |
-|---|---|
-| **sel-kelk** | Internal libraries (`Libft`, `Printf`, `DPrintf`); argument parsing, tokenization, and numeric validation; stack operations (`push`, `swap`, `rotate`, `reverse_rotate`); root `Makefile` structure and build rules. |
-| **asoufi** | Sorting algorithms (`simple_sort.c`, `medium_sort.c`, `complex_sort.c`); disorder calculation and adaptive strategy (`disorder.c`, `adaptive_sort.c`); coordinate compression (`coordinate_compression.c`); benchmark statistics (`benchmark.c`). |
-
----
+Both learners contributed to integrating the different components and developing the complete project.
 
 ## Resources & AI Usage
 
 ### References
 
-- **42 Push_swap Subject:** Official project specifications and evaluation requirements.
-- **Introduction to Algorithms (CLRS):** Reference for Selection Sort and Radix Sort concepts.
-- **Competitive Programming Handbook — Antti Laaksonen:** Reference for coordinate compression techniques.
+ - **42 Push_swap Subject:** Official project specifications and evaluation requirements.
 
-### Artificial Intelligence Usage
+### AI Usage
 
-AI assistance was used as an educational and diagnostic tool during project development.
-
-Its use included:
-
-- **Code Auditing and Bug Diagnosis:** Identifying potential operator-precedence issues in bitwise expressions and off-by-one errors in rotation loops.
-- **Algorithm Understanding:** Explaining sorting strategies, complexity, and data-structure behavior.
-- **Documentation:** Assisting with README organization, Markdown formatting, and reviewing project requirements.
-
-All implementation decisions, source-code development, testing, and final debugging were carried out by the learners, who are responsible for understanding and defending their work.
+AI assistance was used as an educational tool during project development.

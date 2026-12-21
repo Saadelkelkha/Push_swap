@@ -22,7 +22,7 @@ static char	*next(char *s)
 	i = 0;
 	while (s[i] && s[i] != '\n')
 		i++;
-	if (!s[i])
+	if (!s[i] || (s[i] == '\n' && !s[i + 1]))
 	{
 		free(s);
 		return (NULL);

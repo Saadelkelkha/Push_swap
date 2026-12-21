@@ -3,8 +3,6 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 SRCS = \
 	checker_bonus.c \
-	checker_exec_bonus.c \
-	checker_read_bonus.c \
 	../src/DPrintf/ft_dprint.c \
 	../src/DPrintf/ft_dprintf.c \
 	../src/parsing/parse_args.c \

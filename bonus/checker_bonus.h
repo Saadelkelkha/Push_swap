@@ -16,9 +16,4 @@
 # include "../include/push_swap.h"
 # include "./GET_NEXT_LINE/get_next_line.h"
 
-int		read_instructions(t_list **lines);
-void	free_lines(t_list *lines);
-int		is_valid_instruction(const char *line);
-int		exec_instruction(t_ps *ps, const char *line);
-
 #endif
